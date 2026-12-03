@@ -1,0 +1,180 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root {
+    --void: #03030a; --deep: #0a0a1f; --nebula: #1a1245; --aurora: #7c5cff;
+    --plasma: #c084fc; --nova: #f0abfc; --star: #e0f2fe;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    background: radial-gradient(ellipse at 50% 20%, #1a1245 0%, #0a0a1f 45%, #03030a 100%);
+    color: var(--star); font-family: Inter, system-ui, sans-serif; position: relative;
+  }
+  #stars { position: absolute; inset: 0; }
+  .display { font-family: "Space Grotesk", system-ui, sans-serif; }
+
+  /* top hook */
+  #hook { position: absolute; top: 150px; left: 80px; right: 80px; text-align: center; }
+  #hook .l1 { font-size: 62px; font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; }
+  #hook .l1 em { font-style: normal; background: linear-gradient(135deg,#7c5cff,#c084fc,#f0abfc); -webkit-background-clip: text; color: transparent; }
+
+  /* ruler */
+  #ruler { position: absolute; left: 52px; top: 470px; height: 1080px; width: 120px; }
+  #ruler .line { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 2px;
+    background: linear-gradient(to top, #22d3ee, #7c5cff 50%, #f0abfc); opacity: .55; }
+  #ruler .tick { position: absolute; left: 0; width: 16px; height: 2px; background: #e0f2fe; opacity: .35; }
+  #ruler .tick.major { width: 26px; opacity: .6; }
+  #ruler .tlabel { position: absolute; left: 34px; font-size: 22px; opacity: .45; transform: translateY(-50%); font-weight: 500; }
+  #marker { position: absolute; left: -12px; width: 28px; height: 28px; border-radius: 50%;
+    background: #e0f2fe; box-shadow: 0 0 24px 8px rgba(192,132,252,.8); transform: translateY(-50%); }
+  #mlabel { position: absolute; left: 30px; transform: translateY(-50%); font-size: 34px; font-weight: 700;
+    color: #fff; text-shadow: 0 0 18px rgba(124,92,255,.9); white-space: nowrap; }
+
+  /* items */
+  .item { position: absolute; left: 0; right: 0; top: 0; bottom: 0; will-change: transform, opacity; }
+  .frame { position: absolute; left: 230px; top: 520px; width: 760px; height: 760px; border-radius: 48px;
+    overflow: hidden; box-shadow: 0 0 90px rgba(124,92,255,.45), 0 0 0 2px rgba(224,242,254,.18); background: #0a0a1f; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .text { position: absolute; left: 230px; width: 760px; top: 1320px; text-align: center; }
+  .name { font-size: 76px; font-weight: 700; line-height: 1.05; letter-spacing: -0.015em; }
+  .size { margin-top: 22px; font-size: 54px; font-weight: 600; color: #c084fc; }
+  .chip { display: inline-block; margin-top: 26px; padding: 8px 22px; border-radius: 999px; font-size: 26px; font-weight: 600;
+    letter-spacing: .04em; text-transform: uppercase; border: 2px solid currentColor; }
+  .credit { position: absolute; left: 60px; right: 60px; bottom: 150px; text-align: center; font-size: 22px; opacity: .45; }
+
+  /* outro */
+  #outro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+  #outro img { width: 260px; height: 260px; }
+  #outro .site { margin-top: 50px; font-size: 84px; font-weight: 700; letter-spacing: -0.01em; }
+  #outro .sub { margin-top: 26px; font-size: 42px; opacity: .8; max-width: 860px; line-height: 1.3; }
+  #outro .badges { margin-top: 50px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; max-width: 900px; }
+</style>
+</head>
+<body>
+<canvas id="stars" width="1080" height="1920"></canvas>
+<div id="hook"><div class="l1 display"></div></div>
+<div id="ruler"><div class="line"></div><div id="marker"></div><div id="mlabel" class="display"></div></div>
+<div id="items"></div>
+<div id="outro">
+  <img src="../public/logo.svg" alt="">
+  <div class="site display">quantumaire.space</div>
+  <div class="sub"></div>
+  <div class="badges"></div>
+</div>
+<script>
+const D = window.__DATA__;
+const BADGE = { FACT: "#22d3ee", ESTABLISHED_THEORY: "#a78bfa", PROBABLE_THEORY: "#fbbf24", SPECULATIVE: "#fb7185" };
+const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+const sup = (n) => String(n).split("").map((c) => SUP[c]).join("");
+const MIN = -36, MAX = 28;
+
+// timing (seconds)
+const PER = D.per, OUTRO = D.outro, TR = 0.45;
+const N = D.items.length;
+window.__DURATION__ = N * PER + OUTRO;
+
+// stars
+(function () {
+  const c = document.getElementById("stars").getContext("2d");
+  let s = 7;
+  const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 420; i++) {
+    c.globalAlpha = 0.15 + r() * 0.7;
+    c.fillStyle = r() > 0.85 ? "#c084fc" : "#e0f2fe";
+    c.beginPath(); c.arc(r() * 1080, r() * 1920, r() * 1.8 + 0.3, 0, 7); c.fill();
+  }
+})();
+
+document.querySelector("#hook .l1").innerHTML = D.hook;
+document.querySelector("#outro .sub").textContent = D.outroSub;
+document.querySelector("#outro .badges").innerHTML = Object.entries(D.badges)
+  .map(([k, v]) => `<span class="chip" style="color:${BADGE[k]}">${v}</span>`).join("");
+
+// ruler ticks
+const ruler = document.getElementById("ruler");
+const yOf = (e) => 1080 * (1 - (e - MIN) / (MAX - MIN));
+for (let e = MIN; e <= MAX; e += 2) {
+  const t = document.createElement("div");
+  const major = e % 10 === 0;
+  t.className = "tick" + (major ? " major" : "");
+  t.style.top = yOf(e) + "px"; ruler.appendChild(t);
+  if (major) { const l = document.createElement("div"); l.className = "tlabel"; l.style.top = yOf(e) + "px"; l.textContent = "10" + sup(e); ruler.appendChild(l); }
+}
+
+// items
+const wrap = document.getElementById("items");
+const els = D.items.map((it) => {
+  const el = document.createElement("div");
+  el.className = "item";
+  el.innerHTML = `
+    <div class="frame"><img src="${it.img}" style="${it.credit ? "" : "transform:scale(1.14)"}"></div>
+    <div class="text">
+      <div class="name display">${it.name}</div>
+      <div class="size display">${it.size}</div>
+      <div class="chip" style="color:${BADGE[it.badge]}">${D.badges[it.badge]}</div>
+    </div>
+    <div class="credit">${it.credit ? D.imageWord + ": " + it.credit : D.illustration}</div>`;
+  wrap.appendChild(el);
+  return el;
+});
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const marker = document.getElementById("marker"), mlabel = document.getElementById("mlabel");
+
+window.setTime = (t) => {
+  // hook text fades out after first item
+  document.getElementById("hook").style.opacity = 1 - clamp((t - (PER * 1.6)) / 0.5);
+
+  els.forEach((el, i) => {
+    const start = i * PER, local = t - start;
+    let op = 0, sc = 1;
+    if (local >= -TR && local < PER + (i === N - 1 ? 0 : 0)) {
+      // entering: grows in from tiny (we are zooming OUT, so the next thing
+      // appears small... no: the previous thing shrinks away, the bigger next
+      // thing arrives from very large and settles)
+      if (local < 0) { const p = ease(clamp((local + TR) / TR)); op = p; sc = 1.45 - 0.45 * p; }
+      else {
+        op = 1; sc = 1 - 0.05 * (local / PER); // slow drift
+        const out = PER - TR;
+        if (local > out && i < N - 1) { const p = ease(clamp((local - out) / TR)); op = 1 - p; sc *= 1 - 0.85 * p; }
+      }
+    }
+    // last item fades into outro
+    if (i === N - 1 && local >= PER) { const p = ease(clamp((local - PER) / 0.6)); op = 1 - p; sc = 0.95 - 0.5 * p; }
+    el.style.opacity = op;
+    el.style.transform = `scale(${sc})`;
+    el.style.transformOrigin = "610px 900px";
+    el.style.visibility = op <= 0.001 ? "hidden" : "visible";
+  });
+
+  // ruler marker: hold on each item's exponent, glide during transitions
+  let e;
+  const idx = Math.floor(t / PER), local = t - idx * PER;
+  if (idx >= N) e = D.items[N - 1].exp;
+  else {
+    const cur = D.items[idx].exp;
+    const nxt = idx < N - 1 ? D.items[idx + 1].exp : cur;
+    const p = ease(clamp((local - (PER - TR)) / TR));
+    e = cur + (nxt - cur) * p;
+  }
+  marker.style.top = yOf(e) + "px";
+  mlabel.style.top = yOf(e) + "px";
+  mlabel.textContent = "10" + sup(Math.round(e)) + " m";
+  const rulerOp = 1 - clamp((t - N * PER) / 0.6);
+  ruler.style.opacity = rulerOp;
+
+  const o = clamp((t - N * PER - 0.3) / 0.7);
+  const outro = document.getElementById("outro");
+  outro.style.opacity = ease(o);
+  outro.style.transform = `scale(${0.92 + 0.08 * ease(o)})`;
+};
+window.setTime(0);
+</script>
+</body>
+</html>
