@@ -9,26 +9,8 @@ import Script from "next/script";
  */
 export function Analytics() {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-  // Cloudflare Web Analytics. Its dashboard "automatic setup" does not inject
-  // the beacon into this Worker's responses, so it is embedded explicitly.
-  const cfToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
-  if (!gaId && !cfToken) return null;
+  if (!gaId) return null;
 
-  return (
-    <>
-      {cfToken && (
-        <Script
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon={JSON.stringify({ token: cfToken })}
-          strategy="lazyOnload"
-        />
-      )}
-      {gaId && <GoogleAnalytics gaId={gaId} />}
-    </>
-  );
-}
-
-function GoogleAnalytics({ gaId }: { gaId: string }) {
   return (
     <>
       <Script
