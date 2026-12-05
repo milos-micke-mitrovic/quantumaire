@@ -20,6 +20,7 @@ fi
 # Public, build-time values (baked into the HTML; previously Vercel env vars).
 export NEXT_PUBLIC_SITE_URL="https://quantumaire.space"
 export NEXT_PUBLIC_GA_MEASUREMENT_ID="G-4K9LS63Z4C"
+export NEXT_PUBLIC_CF_BEACON_TOKEN="afc75c26155149ed8fdc23741c5fcf19"
 export NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION="AS2fSKQwj1YPm8x8H1FsIy0rRSQDHOHb22qv0GRLMbI"
 
 if [ "${SKIP_CHECKS:-0}" != "1" ]; then
