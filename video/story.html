@@ -36,6 +36,16 @@
   .thing.circle { border-radius: 50%; }
   .thing.rounded { border-radius: 36px; }
   .thing img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* a star drawn as a glowing disc (no photo) — exact to scale */
+  .thing.glow { overflow: visible; box-shadow: none; background: none; }
+  .thing.glow .disc { position: absolute; inset: 0; border-radius: 50%; }
+  /* something too small to see at this scale: a bright dot + a marker ring */
+  .tiny { position: relative; flex: none; width: 60px; height: 60px; }
+  .tiny .dot { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 3px rgba(255,230,160,.9); }
+  .tiny .mark { position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(224,242,254,.75); }
+  /* a ring drawn on top of a thing (e.g. Earth's orbit, to scale) */
+  .ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 4px dashed rgba(255,255,255,.85); transform: translate(-50%,-50%); }
+  .ringlabel { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 28px; font-weight: 600; color: #fff; text-shadow: 0 2px 10px #000; }
   .plabels { position: absolute; left: 40px; right: 40px; top: 1000px; display: flex; justify-content: center; gap: 70px; }
   .plabel { text-align: center; }
   .plabel .pn { font-size: 44px; font-weight: 700; }
@@ -114,14 +124,27 @@ const thingImg = (p, D) => {
     `left:${D / 2 - p.disc.cx * k}px;top:${D / 2 - p.disc.cy * k}px;max-width:none">`;
 };
 const sizeOf = (p) => p.size ?? p.sizeMeters;
+// One thing in a pair, d px wide. glow = draw a disc in that colour instead
+// of a photo; below 6 px it becomes a dot with a marker ring; rings overlay
+// circles at a fraction of its width.
+const thingHtml = (p, d) => {
+  if (d < 6) return `<div class="tiny"><div class="dot"></div><div class="mark"></div></div>`;
+  const inner = p.glow
+    ? `<div class="disc" style="background:radial-gradient(circle at 42% 40%, #fff8e8 0%, ${p.glow} 38%, ${p.glowEdge ?? p.glow} 100%);box-shadow:0 0 ${Math.max(20, d / 6)}px ${p.glow}"></div>`
+    : thingImg(p, d);
+  const rings = (p.rings ?? []).map((r) => `<div class="ring" style="width:${r.f * d}px;height:${r.f * d}px"></div>` +
+    `<div class="ringlabel" style="top:${d / 2 + (r.f * d) / 2 + 8}px">${r.label}</div>`).join("");
+  return `<div class="thing ${p.glow ? "glow" : p.shape ?? "circle"}" style="width:${d}px;height:${d}px">${inner}${rings}</div>`;
+};
 const creditLine = (list) => {
+  list = list.filter((x) => !x.glow);
   const parts = list.filter((x) => x.credit).map((x) => x.credit);
   const illus = list.some((x) => !x.credit);
   return parts.length ? D.imageWord + ": " + parts.join(" · ") : illus ? D.illustration : "";
 };
 
 // visual segments: merge consecutive beats with the same visual
-const visKey = (b) => b.layout === "pair" ? "pair:" + b.pair.map((p) => p.id).join("|") : "single:" + b.img.id;
+const visKey = (b) => b.layout === "pair" ? "pair:" + b.pair.map((p) => p.id + (p.glow ? "g" : "")).join("|") + ":" + (b.maxPx ?? 440) : "single:" + b.img.id;
 const segs = [];
 beats.forEach((b) => {
   const k = visKey(b);
@@ -134,10 +157,7 @@ segs.forEach((sg) => {
   el.className = "abs";
   if (b.layout === "pair") {
     const max = Math.max(...b.pair.map(sizeOf));
-    const things = b.pair.map((p) => {
-      const d = Math.round((b.maxPx ?? 440) * sizeOf(p) / max);
-      return `<div class="thing ${p.shape ?? "circle"}" style="width:${d}px;height:${d}px">${thingImg(p, d)}</div>`;
-    }).join("");
+    const things = b.pair.map((p) => thingHtml(p, (b.maxPx ?? 440) * sizeOf(p) / max)).join("");
     el.innerHTML = `<div class="pairbox">${things}</div><div class="credit">${creditLine(b.pair)}</div>`;
   } else {
     el.innerHTML = `<div class="frame">${imgTag(b.img)}</div>` +

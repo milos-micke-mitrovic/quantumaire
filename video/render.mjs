@@ -91,13 +91,25 @@ if (clip.meta) {
   const seen = new Set();
   const credits = clip.images.filter((i) => !seen.has(i.id) && seen.add(i.id))
     .map((i) => `${i.name}: ${i.credit || "illustration"}`);
-  const txt = [
-    clip.meta.title, "",
+  const yt = [
     clip.meta.description, "",
     "Explore 140+ topics compared by size: https://quantumaire.space", "",
     "Image credits:", ...credits, "Music: original", "",
-    clip.meta.tags, "",
+    clip.meta.tags,
   ].join("\n");
+  let txt = [clip.meta.title, "", yt, ""].join("\n");
+  if (clip.meta.short) {
+    // Instagram / TikTok: shorter, no URL (Instagram links don't work in captions).
+    const short = [
+      clip.meta.short, "",
+      "🔗 quantumaire.space (link in bio)", "",
+      `Images: ${clip.meta.shortCredits}. Music: original.`, "",
+      clip.meta.shortTags,
+    ].join("\n");
+    if (short.length > 600) console.warn(`! short caption is ${short.length} chars (> 600)`);
+    txt = ["YOUTUBE TITLE", clip.meta.title, "", "YOUTUBE DESCRIPTION", yt, "",
+      "INSTAGRAM / TIKTOK CAPTION", short, ""].join("\n");
+  }
   writeFileSync(join(outDir, `${clip.out}.txt`), txt);
 }
 console.log("wrote", out, `(${duration.toFixed(1)} s)`);
