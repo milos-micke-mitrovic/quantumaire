@@ -1,0 +1,214 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<!--
+  Story / compare template for the shorts. Driven by window.__DATA__ (see
+  video/clips/*.mjs) and window.setTime(t). A clip is a list of beats; each
+  beat has a visual ("single" image card or a "pair" of things drawn to
+  scale) and a text block. Consecutive beats with the same visual keep it on
+  screen (slow drift) and only swap the text.
+-->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    background: radial-gradient(ellipse at 50% 20%, #1a1245 0%, #0a0a1f 45%, #03030a 100%);
+    color: #e0f2fe; font-family: Inter, system-ui, sans-serif; position: relative;
+  }
+  #stars { position: absolute; inset: 0; }
+  .display { font-family: "Space Grotesk", system-ui, sans-serif; }
+  .abs { position: absolute; left: 0; right: 0; top: 0; bottom: 0; will-change: transform, opacity; }
+
+  /* single image card */
+  .frame { position: absolute; left: 160px; top: 300px; width: 760px; height: 760px; border-radius: 48px;
+    overflow: hidden; box-shadow: 0 0 90px rgba(124,92,255,.45), 0 0 0 2px rgba(224,242,254,.18); background: #0a0a1f; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .caption { position: absolute; left: 160px; width: 760px; top: 1072px; text-align: center; font-size: 24px; opacity: .55; font-style: italic; }
+
+  /* pair drawn to scale */
+  .pairbox { position: absolute; left: 40px; right: 40px; top: 300px; height: 760px; display: flex;
+    align-items: center; justify-content: center; gap: 70px; }
+  .thing { position: relative; flex: none; overflow: hidden; background: #0a0a1f;
+    box-shadow: 0 0 70px rgba(124,92,255,.45), 0 0 0 2px rgba(224,242,254,.18); }
+  .thing.circle { border-radius: 50%; }
+  .thing.rounded { border-radius: 36px; }
+  .thing img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .plabels { position: absolute; left: 40px; right: 40px; top: 1000px; display: flex; justify-content: center; gap: 70px; }
+  .plabel { text-align: center; }
+  .plabel .pn { font-size: 44px; font-weight: 700; }
+  .plabel .pv { margin-top: 8px; font-size: 38px; font-weight: 600; color: #c084fc; }
+  .plabel .ps { margin-top: 4px; font-size: 26px; opacity: .6; }
+
+  /* text block */
+  .text { position: absolute; left: 90px; right: 90px; top: 1150px; text-align: center; }
+  .kicker { font-size: 30px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #c084fc; }
+  .title { margin-top: 14px; font-size: 66px; font-weight: 700; line-height: 1.08; letter-spacing: -0.015em; }
+  .title em { font-style: normal; background: linear-gradient(135deg,#7c5cff,#c084fc,#f0abfc); -webkit-background-clip: text; color: transparent; }
+  .hook .title { font-size: 80px; }
+  .body { margin-top: 22px; font-size: 42px; line-height: 1.3; opacity: .92; }
+  .chip { display: inline-block; margin-top: 26px; padding: 8px 22px; border-radius: 999px; font-size: 26px; font-weight: 600;
+    letter-spacing: .04em; text-transform: uppercase; border: 2px solid currentColor; }
+  .note { margin-top: 16px; font-size: 30px; opacity: .65; }
+  .credit { position: absolute; left: 60px; right: 60px; bottom: 150px; text-align: center; font-size: 22px; opacity: .45; }
+
+  /* outro */
+  #outro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+  #outro img { width: 260px; height: 260px; }
+  #outro .site { margin-top: 50px; font-size: 84px; font-weight: 700; letter-spacing: -0.01em; }
+  #outro .sub { margin-top: 26px; font-size: 42px; opacity: .8; max-width: 860px; line-height: 1.3; }
+  #outro .badges { margin-top: 50px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; max-width: 900px; }
+</style>
+</head>
+<body>
+<canvas id="stars" width="1080" height="1920"></canvas>
+<div id="visuals"></div>
+<div id="texts"></div>
+<div id="outro">
+  <img src="../public/logo.svg" alt="">
+  <div class="site display">quantumaire.space</div>
+  <div class="sub"></div>
+  <div class="badges"></div>
+</div>
+<script>
+const D = window.__DATA__;
+const BADGE = { FACT: "#22d3ee", ESTABLISHED_THEORY: "#a78bfa", PROBABLE_THEORY: "#fbbf24", SPECULATIVE: "#fb7185" };
+const TR = 0.45;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const chip = (b) => (b ? `<div class="chip" style="color:${BADGE[b]}">${D.badges[b]}</div>` : "");
+
+// timeline
+let acc = 0;
+const beats = D.beats.map((b) => { const s = acc; acc += b.dur; return { ...b, start: s, end: acc }; });
+const OUT = acc;
+window.__CUTS__ = beats.map((b) => b.start);
+window.__OUTRO__ = OUT;
+window.__DURATION__ = OUT + D.outro;
+
+// stars
+(function () {
+  const c = document.getElementById("stars").getContext("2d");
+  let s = 11;
+  const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 420; i++) {
+    c.globalAlpha = 0.15 + r() * 0.7;
+    c.fillStyle = r() > 0.85 ? "#c084fc" : "#e0f2fe";
+    c.beginPath(); c.arc(r() * 1080, r() * 1920, r() * 1.8 + 0.3, 0, 7); c.fill();
+  }
+})();
+
+document.querySelector("#outro .sub").textContent = D.outroSub;
+document.querySelector("#outro .badges").innerHTML = Object.keys(D.badges).map((k) => chip(k)).join("");
+
+const imgTag = (it) => `<img src="${it.img}" style="${it.crop ? "transform:scale(1.14)" : ""}">`;
+// A planet photo has black margins; `disc` ({d, cx, cy, w, h} in image pixels)
+// scales and centres the image so the disc exactly fills the circle — needed
+// for "drawn to scale" to be true.
+const thingImg = (p, D) => {
+  if (!p.disc) return imgTag(p);
+  const k = D / p.disc.d;
+  return `<img src="${p.img}" style="position:absolute;width:${p.disc.w * k}px;height:${p.disc.h * k}px;` +
+    `left:${D / 2 - p.disc.cx * k}px;top:${D / 2 - p.disc.cy * k}px;max-width:none">`;
+};
+const sizeOf = (p) => p.size ?? p.sizeMeters;
+const creditLine = (list) => {
+  const parts = list.filter((x) => x.credit).map((x) => x.credit);
+  const illus = list.some((x) => !x.credit);
+  return parts.length ? D.imageWord + ": " + parts.join(" · ") : illus ? D.illustration : "";
+};
+
+// visual segments: merge consecutive beats with the same visual
+const visKey = (b) => b.layout === "pair" ? "pair:" + b.pair.map((p) => p.id).join("|") : "single:" + b.img.id;
+const segs = [];
+beats.forEach((b) => {
+  const k = visKey(b);
+  const last = segs[segs.length - 1];
+  if (last && last.key === k) last.end = b.end; else segs.push({ key: k, start: b.start, end: b.end, beat: b });
+});
+const vWrap = document.getElementById("visuals");
+segs.forEach((sg) => {
+  const b = sg.beat, el = document.createElement("div");
+  el.className = "abs";
+  if (b.layout === "pair") {
+    const max = Math.max(...b.pair.map(sizeOf));
+    const things = b.pair.map((p) => {
+      const d = Math.round((b.maxPx ?? 440) * sizeOf(p) / max);
+      return `<div class="thing ${p.shape ?? "circle"}" style="width:${d}px;height:${d}px">${thingImg(p, d)}</div>`;
+    }).join("");
+    el.innerHTML = `<div class="pairbox">${things}</div><div class="credit">${creditLine(b.pair)}</div>`;
+  } else {
+    el.innerHTML = `<div class="frame">${imgTag(b.img)}</div>` +
+      (b.caption ? `<div class="caption">${b.caption}</div>` : "") +
+      `<div class="credit">${creditLine([b.img])}</div>`;
+  }
+  vWrap.appendChild(el);
+  sg.el = el;
+});
+
+// text per beat (pair labels belong to the beat, so values can change)
+const tWrap = document.getElementById("texts");
+beats.forEach((b) => {
+  const el = document.createElement("div");
+  el.className = "abs" + (b.hook ? " hook" : "");
+  let labels = "";
+  if (b.layout === "pair" && b.labels) {
+    const max = Math.max(...b.pair.map(sizeOf));
+    labels = `<div class="plabels">` + b.labels.map((l, i) => {
+      const w = Math.max(Math.round((b.maxPx ?? 440) * sizeOf(b.pair[i]) / max), 300);
+      return `<div class="plabel" style="width:${w}px"><div class="pn display">${l.name}</div>` +
+        (l.value ? `<div class="pv display">${l.value}</div>` : "") + (l.sub ? `<div class="ps">${l.sub}</div>` : "") + `</div>`;
+    }).join("") + `</div>`;
+  }
+  el.innerHTML = labels + `<div class="text">` +
+    (b.kicker ? `<div class="kicker">${b.kicker}</div>` : "") +
+    (b.title ? `<div class="title display">${b.title}</div>` : "") +
+    (b.body ? `<div class="body">${b.body}</div>` : "") +
+    chip(b.chip) + (b.note ? `<div class="note">${b.note}</div>` : "") + `</div>`;
+  tWrap.appendChild(el);
+  b.el = el;
+});
+
+window.setTime = (t) => {
+  segs.forEach((sg, i) => {
+    const local = t - sg.start, len = sg.end - sg.start;
+    let op = 0, sc = 1;
+    if (t >= sg.start - TR && t < sg.end + TR) {
+      const first = i === 0;
+      const pin = first ? 1 : ease(clamp((local + TR) / TR));
+      const last = i === segs.length - 1;
+      const pout = last ? ease(clamp((t - sg.end) / 0.6)) : ease(clamp((t - sg.end + TR) / TR));
+      op = Math.min(pin, 1 - pout);
+      sc = (1.12 - 0.12 * pin) * (1 - 0.04 * clamp(local / len)) * (1 - 0.12 * pout);
+    }
+    sg.el.style.opacity = op;
+    sg.el.style.transform = `scale(${sc})`;
+    sg.el.style.transformOrigin = "540px 700px";
+    sg.el.style.visibility = op <= 0.001 ? "hidden" : "visible";
+  });
+  beats.forEach((b, i) => {
+    const local = t - b.start;
+    let op = 0, dy = 0;
+    const first = i === 0;
+    if (t >= b.start - 0.15 && t < b.end + 0.6) {
+      // short crossfade at each cut so there is never a blank moment
+      const pin = first && t < 0.4 ? 1 : ease(clamp((local + 0.12) / 0.35));
+      const pout = ease(clamp((t - b.end + 0.18) / 0.25));
+      op = Math.min(pin, 1 - pout);
+      dy = 40 * (1 - pin);
+    }
+    b.el.style.opacity = op;
+    b.el.style.transform = `translateY(${dy}px)`;
+    b.el.style.visibility = op <= 0.001 ? "hidden" : "visible";
+  });
+  const o = clamp((t - OUT - 0.3) / 0.7);
+  const outro = document.getElementById("outro");
+  outro.style.opacity = ease(o);
+  outro.style.transform = `scale(${0.92 + 0.08 * ease(o)})`;
+};
+window.setTime(0);
+</script>
+</body>
+</html>

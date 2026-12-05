@@ -77,6 +77,8 @@ const MIN = -36, MAX = 28;
 const PER = D.per, OUTRO = D.outro, TR = 0.45;
 const N = D.items.length;
 window.__DURATION__ = N * PER + OUTRO;
+window.__CUTS__ = D.items.map((_, i) => i * PER); // music.py lines bells/chords up with these
+window.__OUTRO__ = N * PER;
 
 // stars
 (function () {
