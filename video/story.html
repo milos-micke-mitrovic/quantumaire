@@ -52,6 +52,17 @@
   .plabel .pv { margin-top: 8px; font-size: 38px; font-weight: 600; color: #c084fc; }
   .plabel .ps { margin-top: 4px; font-size: 26px; opacity: .6; }
 
+  /* stack: Earth on top, the Moon below, things lined up in the gap — one km scale for the whole clip */
+  .sbody { position: absolute; left: 50%; transform: translateX(-50%); }
+  .sbody.circle { border-radius: 50%; overflow: hidden; }
+  .sbody img { display: block; }
+  .slabel { position: absolute; font-size: 28px; font-weight: 600; white-space: nowrap; transform: translateY(-50%); text-shadow: 0 2px 8px #000; }
+  .slabel.big { font-size: 34px; }
+  .smark { position: absolute; left: 160px; right: 160px; border-top: 4px dashed #fb7185; }
+  .smark.ok { border-top-color: #4ade80; }
+  .smarklabel { position: absolute; right: 60px; transform: translateY(-50%); font-size: 30px; font-weight: 700; color: #fb7185; text-align: right; }
+  .smarklabel.ok { color: #4ade80; }
+
   /* text block */
   .text { position: absolute; left: 90px; right: 90px; top: 1150px; text-align: center; }
   .kicker { font-size: 30px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #c084fc; }
@@ -144,7 +155,47 @@ const creditLine = (list) => {
 };
 
 // visual segments: merge consecutive beats with the same visual
-const visKey = (b) => b.layout === "pair" ? "pair:" + b.pair.map((p) => p.id + (p.glow ? "g" : "")).join("|") + ":" + (b.maxPx ?? 440) : "single:" + b.img.id;
+// ---- stack layout ---------------------------------------------------------
+// b.stack = {top, bottom, items, gapKm, scale (px per km), y0 (px: top body's
+// lower edge), drop (animate items in), mark: "over"|"fit"|null, markText}.
+// Bodies are {id, name, sizeMeters, img, disc?, raw? (no circle clip: e.g.
+// Saturn with its rings sticking out)}.
+const stackBody = (p, d, cy, side) => {
+  const pic = p.disc ? thingImg(p, d) : imgTag(p);
+  const shape = p.raw ? "" : " circle";
+  let html;
+  if (p.raw) {
+    const k = d / p.disc.d;
+    html = `<div class="sbody" style="width:${d}px;height:${d}px;top:${cy - d / 2}px;overflow:visible">` +
+      `<img src="${p.rawImg ?? p.img}" style="position:absolute;width:${p.disc.w * k}px;height:${p.disc.h * k}px;left:${d / 2 - p.disc.cx * k}px;top:${d / 2 - p.disc.cy * k}px;max-width:none"></div>`;
+  } else {
+    html = `<div class="sbody${shape}" style="width:${d}px;height:${d}px;top:${cy - d / 2}px">${pic}</div>`;
+  }
+  if (p.label !== false) {
+    const off = Math.max(d / 2, p.labelOff ?? 0) + 26;
+    const pos = side < 0 ? `right:${540 + off}px` : `left:${540 + off}px`;
+    const top = p.labelBelow ? cy + d / 2 + 34 : cy;
+    html += `<div class="slabel${p.big ? " big" : ""}" style="top:${top}px;${p.labelBelow ? "left:520px" : pos}">${p.name}</div>`;
+  }
+  return html;
+};
+const stackLayout = (s) => {
+  const px = (m) => (m / 1000) * s.scale;
+  const parts = [];
+  const dt = px(s.top.sizeMeters), db = px(s.bottom.sizeMeters);
+  parts.push(`<div class="sitem">` + stackBody({ ...s.top, big: true }, dt, s.y0 - dt / 2, 1) + `</div>`);
+  const yb = s.y0 + px(s.gapM); // bottom body's upper edge
+  parts.push(`<div class="sitem">` + stackBody({ ...s.bottom, big: true }, db, yb + db / 2, 1) + `</div>`);
+  let y = s.y0;
+  (s.showItems ? s.items : []).forEach((p, i) => {
+    const d = px(p.sizeMeters);
+    parts.push(`<div class="sitem drop" data-i="${i}">` + stackBody(p, d, y + d / 2, i % 2 ? 1 : -1) + `</div>`);
+    y += d;
+  });
+  return { html: parts.join(""), yb, yEnd: y };
+};
+
+const visKey = (b) => b.layout === "stack" ? "stack:" + b.stack.gapM + ":" + (b.stack.showItems ? 1 : 0) : b.layout === "pair" ? "pair:" + b.pair.map((p) => p.id + (p.glow ? "g" : "")).join("|") + ":" + (b.maxPx ?? 440) : "single:" + b.img.id;
 const segs = [];
 beats.forEach((b) => {
   const k = visKey(b);
@@ -155,7 +206,12 @@ const vWrap = document.getElementById("visuals");
 segs.forEach((sg) => {
   const b = sg.beat, el = document.createElement("div");
   el.className = "abs";
-  if (b.layout === "pair") {
+  if (b.layout === "stack") {
+    const st = stackLayout(b.stack);
+    el.innerHTML = st.html + `<div class="credit">${creditLine([b.stack.top, ...(b.stack.showItems ? b.stack.items : []), b.stack.bottom])}</div>`;
+    sg.drops = [...el.querySelectorAll(".drop")];
+    sg.dropFrom = b.stack.drop ? sg.start + 0.35 : -1e9;
+  } else if (b.layout === "pair") {
     const max = Math.max(...b.pair.map(sizeOf));
     const things = b.pair.map((p) => thingHtml(p, (b.maxPx ?? 440) * sizeOf(p) / max)).join("");
     el.innerHTML = `<div class="pairbox">${things}</div><div class="credit">${creditLine(b.pair)}</div>`;
@@ -182,6 +238,12 @@ beats.forEach((b) => {
         (l.value ? `<div class="pv display">${l.value}</div>` : "") + (l.sub ? `<div class="ps">${l.sub}</div>` : "") + `</div>`;
     }).join("") + `</div>`;
   }
+  if (b.layout === "stack" && b.stack.mark) {
+    // a line at the bottom body's surface + a note (too long / fits)
+    const st = stackLayout(b.stack), ok = b.stack.mark === "fit" ? " ok" : "";
+    labels += `<div class="smark${ok}" style="top:${st.yb}px"></div>` +
+      `<div class="smarklabel${ok}" style="top:${st.yb - 40}px">${b.stack.markText ?? ""}</div>`;
+  }
   el.innerHTML = labels + `<div class="text">` +
     (b.kicker ? `<div class="kicker">${b.kicker}</div>` : "") +
     (b.title ? `<div class="title display">${b.title}</div>` : "") +
@@ -207,6 +269,11 @@ window.setTime = (t) => {
     sg.el.style.transform = `scale(${sc})`;
     sg.el.style.transformOrigin = "540px 700px";
     sg.el.style.visibility = op <= 0.001 ? "hidden" : "visible";
+    (sg.drops ?? []).forEach((d) => {
+      const p = ease(clamp((t - sg.dropFrom - 0.28 * +d.dataset.i) / 0.4));
+      d.style.opacity = p;
+      d.style.transform = `translateY(${-60 * (1 - p)}px)`;
+    });
   });
   beats.forEach((b, i) => {
     const local = t - b.start;
