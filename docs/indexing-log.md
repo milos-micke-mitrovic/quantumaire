@@ -4,22 +4,12 @@ Quota ≈ 10 "Request indexing" per day. Sitemap: https://quantumaire.space/site
 
 ## Queue (next first)
 
-- https://quantumaire.space/en/stop/ganymede (new 2026-11-23)
-- https://quantumaire.space/en/stop/io (new 2026-11-23)
-- https://quantumaire.space/en/stop/enceladus (new 2026-11-23)
-- https://quantumaire.space/en/stop/standard_model (new 2026-11-23)
-- https://quantumaire.space/en/stop/photon (new 2026-11-23)
-- https://quantumaire.space/en/stop/neutron (new 2026-11-23)
 - https://quantumaire.space/en/stop/gobekli_tepe (new 2026-11-24)
 - https://quantumaire.space/en/stop/nazca_lines (new 2026-11-24)
 - https://quantumaire.space/en/stop/angkor_wat (new 2026-11-24)
-- https://quantumaire.space/en/compare/ganymede-vs-mercury (new 2026-11-24)
 - https://quantumaire.space/en/compare/pyramid-vs-angkor-wat (new 2026-11-24)
 - https://quantumaire.space/en/compare/ganymede-vs-moon (new 2026-11-24)
-- https://quantumaire.space/en/stop/atlas_3i (new 2026-11-24)
-- https://quantumaire.space/en/stop/oumuamua (new 2026-11-24)
 - https://quantumaire.space/en/stop/planet_nine (new 2026-11-24)
-- https://quantumaire.space/en/stop/borisov (new 2026-11-24)
 - https://quantumaire.space/en/tag/interstellar (new 2026-11-24)
 - https://quantumaire.space/en/stop/quantum_computing (new 2026-11-24)
 - https://quantumaire.space/en/stop/superconductivity (new 2026-11-24)
@@ -33,7 +23,6 @@ Quota ≈ 10 "Request indexing" per day. Sitemap: https://quantumaire.space/site
 - https://quantumaire.space/en/stop/tardigrade
 - https://quantumaire.space/en/stop/blue_whale
 - https://quantumaire.space/en/stop/mount_everest
-- https://quantumaire.space/en/stop/voyager1
 - https://quantumaire.space/en/tools/scale
 - https://quantumaire.space/en/topics/black-holes
 - https://quantumaire.space/en/topics/stars
@@ -142,3 +131,4 @@ Quota ≈ 10 "Request indexing" per day. Sitemap: https://quantumaire.space/site
 - 2026-11-23 (~11:20): /en/topics/ancient-astronomy; /en/stop/{nebra_sky_disc,newgrange,el_castillo,saturn_rings,kuiper_belt,trappist_1,pillars_of_creation,cosmic_microwave_background,quantum_superposition} (kuiper_belt + trappist_1 sent but confirmation not seen) — antikythera_mechanism got "Something went wrong", retry hit "Quota Exceeded" (10 accepted); resume with antikythera_mechanism.
 - 2026-11-24: /en/stop/{antikythera_mechanism,quantum_tunnelling,pauli_exclusion_principle,atomic_nucleus,visible_light,mitochondrion,chankillo,goseck_circle,abu_simbel};
   /en/compare/{goseck-circle-vs-stonehenge,pyramid-vs-abu-simbel} (mitochondrion needed one retry after "Something went wrong") — then "Quota Exceeded" on ganymede (11 accepted); resume with ganymede.
+- 2026-12-14: /en/stop/{ganymede,oumuamua,voyager1,atlas_3i,borisov,io,enceladus,standard_model,photon,neutron}; /en/compare/ganymede-vs-mercury (11 accepted; video-related pages first). All were "URL is unknown to Google"; sitemap last read Dec 9 (504 pages, Success). Resume with gobekli_tepe.
