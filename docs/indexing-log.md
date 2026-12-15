@@ -4,17 +4,6 @@ Quota ≈ 10 "Request indexing" per day. Sitemap: https://quantumaire.space/site
 
 ## Queue (next first)
 
-- https://quantumaire.space/en/stop/gobekli_tepe (new 2026-11-24)
-- https://quantumaire.space/en/stop/nazca_lines (new 2026-11-24)
-- https://quantumaire.space/en/stop/angkor_wat (new 2026-11-24)
-- https://quantumaire.space/en/compare/pyramid-vs-angkor-wat (new 2026-11-24)
-- https://quantumaire.space/en/compare/ganymede-vs-moon (new 2026-11-24)
-- https://quantumaire.space/en/stop/planet_nine (new 2026-11-24)
-- https://quantumaire.space/en/tag/interstellar (new 2026-11-24)
-- https://quantumaire.space/en/stop/quantum_computing (new 2026-11-24)
-- https://quantumaire.space/en/stop/superconductivity (new 2026-11-24)
-- https://quantumaire.space/en/stop/muon (new 2026-11-24)
-- https://quantumaire.space/en/stop/pyramid_of_the_sun (new 2026-11-24)
 - https://quantumaire.space/en/stop/dendera_zodiac (new 2026-11-24)
 - https://quantumaire.space/en/stop/dresden_codex (new 2026-11-24)
 - https://quantumaire.space/en/compare/pyramid-vs-pyramid-of-the-sun (new 2026-11-24)
@@ -132,3 +121,5 @@ Quota ≈ 10 "Request indexing" per day. Sitemap: https://quantumaire.space/site
 - 2026-11-24: /en/stop/{antikythera_mechanism,quantum_tunnelling,pauli_exclusion_principle,atomic_nucleus,visible_light,mitochondrion,chankillo,goseck_circle,abu_simbel};
   /en/compare/{goseck-circle-vs-stonehenge,pyramid-vs-abu-simbel} (mitochondrion needed one retry after "Something went wrong") — then "Quota Exceeded" on ganymede (11 accepted); resume with ganymede.
 - 2026-12-14: /en/stop/{ganymede,oumuamua,voyager1,atlas_3i,borisov,io,enceladus,standard_model,photon,neutron}; /en/compare/ganymede-vs-mercury (11 accepted; video-related pages first). All were "URL is unknown to Google"; sitemap last read Dec 9 (504 pages, Success). Resume with gobekli_tepe.
+- 2026-12-15 (~10:30): /en/stop/{gobekli_tepe,nazca_lines,angkor_wat,planet_nine,quantum_computing,superconductivity,muon,pyramid_of_the_sun};
+  /en/compare/{pyramid-vs-angkor-wat,ganymede-vs-moon}; /en/tag/interstellar — then "Quota Exceeded" on dendera_zodiac (11 accepted; ganymede-vs-moon + planet_nine confirmations not seen, count implies accepted). GSC is now under /u/0. Resume with dendera_zodiac.
