@@ -411,3 +411,8 @@ Dumped every generated sentence (size FAQ ×2 locales, 25 compare pairs, distanc
 ## 2026-11-24 — round 10 block 5: pairs
 - Pairs (56): pyramid-vs-pyramid-of-the-sun (139 vs 65 m, 2.1× taller), pyramid-of-the-sun-vs-el-castillo (2.2×). Dropped atlas-3i-vs-oumuamua, halley-vs-atlas-3i.
 
+## 2026-12-15 — speed spot check; font-fallback CLS fix
+- Lighthouse via npx still blocked by the permission classifier; lab vitals measured with Playwright on the installed Chrome (412 px phone, 4× CPU, slow 4G, live): warm LCP 1.4–2.9 s, TBT 115–260 ms, JS ~230 KB, home HTML 690 KB (66 KB gz; 143 cards). A first home load of 3.1 s was a cold edge cache.
+- CLS 0.139 on /sr/stop/muon: the chip row (category · tags · reading time) wrapped in the fallback font and un-wrapped when Inter arrived. Root cause: `:root { --font-body/--font-display }` in globals.css came later than next/font's class with the same specificity, so the metric-adjusted "Inter Fallback"/"Space Grotesk Fallback" faces were never used. Now `:where(:root)` (zero specificity).
+- Reading-time pill on its own line below `sm` (StopDetail), so near-full chip rows don't flip line count on font swap. SR topics whose header lines change on swap at 412 px: ~24 → 5 (360 px: 14 — long names/taglines).
+

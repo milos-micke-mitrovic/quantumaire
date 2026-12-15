@@ -58,9 +58,17 @@ block, mobile check, dump and read generated sentences, log in
       2026-11-24: pyramid-vs-pyramid-of-the-sun, pyramid-of-the-sun-vs-
       el-castillo (56). Dropped atlas-3i-vs-oumuamua and halley-vs-atlas-3i
       (nucleus vs whole body; awkward SR titles; not searched).
-- [ ] Lighthouse spot check (round 9 skipped it: `npx -y lighthouse` was
+- [x] Lighthouse spot check (round 9 skipped it: `npx -y lighthouse` was
       blocked by the session permission classifier — ask the owner to allow
       it, or use an installed copy).
+      2026-12-15: npx lighthouse still blocked; measured with Playwright +
+      installed Chrome instead (412 px phone, 4× CPU, slow 4G, live site).
+      Warm: LCP 1.4–2.9 s, TBT 115–260 ms, JS ~230 KB. CLS 0.139 on
+      /sr/stop/muon: a `:root` rule in globals.css overrode next/font's
+      --font-body/--font-display, so the metric-matched "… Fallback" faces
+      were never used → now `:where(:root)`. Reading-time pill gets its own
+      line on phones (the chip row often only just fit). Rows/headings that
+      change line count on font swap, SR, 412 px: ~24 → 5 of 143.
 - [ ] Indexing: finish the EN queue, then start /sr/ pages of the most
       important topics.
 - [ ] Re-check speed_of_light CTR (~2026-12-07); rewrite titles of any

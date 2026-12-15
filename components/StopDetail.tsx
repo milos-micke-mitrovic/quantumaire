@@ -124,15 +124,19 @@ export function StopDetail({
                 {t(`categories.${stop.category}`)}
               </span>
               <StopTags tags={stop.tags} size="md" />
-              <span className="rounded-full bg-white/[0.04] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-cosmos-star/55">
-                {t("common.minRead", {
-                  minutes: Math.max(
-                    1,
-                    Math.round(
-                      t(`${stop.i18nKey}.body`).split(/\s+/).length / 200
-                    )
-                  ),
-                })}
+              {/* Own line on phones: a row that only just fits rewraps when
+                  the web font replaces the fallback (layout shift). */}
+              <span className="basis-full sm:basis-auto">
+                <span className="inline-block rounded-full bg-white/[0.04] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-cosmos-star/55">
+                  {t("common.minRead", {
+                    minutes: Math.max(
+                      1,
+                      Math.round(
+                        t(`${stop.i18nKey}.body`).split(/\s+/).length / 200
+                      )
+                    ),
+                  })}
+                </span>
               </span>
             </div>
 

@@ -3,9 +3,17 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: dark;
+}
+
+/* Defaults only: next/font's class on <html> sets these with its
+   metric-matched "… Fallback" faces. A plain :root rule here (same
+   specificity, later in the bundle) used to win and left text in unmatched
+   system-ui until the web fonts loaded — lines rewrapped (CLS 0.13 on
+   /sr/stop/muon). :where() has zero specificity, so the class wins. */
+:where(:root) {
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
-  color-scheme: dark;
 }
 
 html,
