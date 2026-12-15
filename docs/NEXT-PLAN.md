@@ -78,6 +78,8 @@ block, mobile check, dump and read generated sentences, log in
 
 - [ ] 404 body server-rendered (Next 16.4.6 is still the latest on
       2026-11-24: still the `__next_error__` shell).
+      2026-12-15: tested Next 16.5.1 (next build + start): still the shell
+      on every 404 (status is right). Stayed on 16.4.6.
 
 ---
 
