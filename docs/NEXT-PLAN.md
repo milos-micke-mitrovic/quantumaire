@@ -34,9 +34,13 @@ Non-English queries show up (es, pt, it, ko, ar, bn, el).
 
 ## 3. YouTube as a traffic source
 
-- [ ] One long video (3–5 min, "Planck length to the edge of the universe")
+- [x] One long video (3–5 min, "Planck length to the edge of the universe")
       from the video pipeline, site link first line of the description +
       pinned comment; Shorts link to it as related video.
+      2026-12-31: rendered (video/clips/scale-long.mjs, clip-wide.html, 3:07,
+      48 topics, chapters, thumbnail) → ~/Desktop/quantumaire-long-video/.
+- [ ] After the owner uploads: fill title/description/thumbnail in Studio,
+      pin a comment with the link, set it as related video on the Shorts.
 - [ ] Keep Shorts at ~3/week on YouTube (batch 4 after Jan 15).
 
 ## 4. A third language (biggest $0 bet — decide after block 1 data)

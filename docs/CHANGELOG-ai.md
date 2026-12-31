@@ -425,3 +425,5 @@ Dumped every generated sentence (size FAQ ×2 locales, 25 compare pairs, distanc
 - GSC indexing: 11 URLs (queue resumes with /en/tag/biology).
 - New optional `<topic>.qa.q1/a1…q4/a4` (lib/sizeFaq.ts `handWrittenQa`): hand-written answers to GSC questions lead the quick-answers block and FAQPage JSON-LD. 13 topics, EN + SR.
 - Q&A extended to guides (`topics.<key>.qa`, "Quick answers") and compare pages (`pairs.<pair>.qa`, kept out of the client dictionary). Smallest-things guide: seoTitle "What Is the Smallest Thing in the Universe? Cells to Quarks", direct-answer meta, 4 answers; sun-vs-earth: 4 answers. All EN + SR, live.
+- More Q&A: Earth, UY Scuti, Pillars of Creation, earth-vs-moon, uy-scuti-vs-sun (live).
+- Long-form YouTube video: 16:9 template `video/clip-wide.html` (+ taglines), `video/clips/scale-long.mjs` (48 topics, 3:07, chapters, link first), `video/thumb.mjs` + `thumb-wide.html` thumbnail. Files on ~/Desktop/quantumaire-long-video/ (112 MB — over the extension's 10 MB upload cap, so the owner uploads).
