@@ -671,7 +671,15 @@
         "fact4": "Magnetic field reverses, on average, every 200 to 300 thousand years.",
         "fact5": "Most of the gold we mine probably arrived later, on meteorites: Earth's original gold sank into its iron core."
       },
-      "temperatureNote": "average at the surface"
+      "temperatureNote": "average at the surface",
+      "qa": {
+        "q1": "How big is Earth around?",
+        "a1": "About 40,075 km around the equator. Driving non-stop at 100 km/h, a car would need about 17 days to circle it.",
+        "q2": "How big is Earth compared to the other planets?",
+        "a2": "Earth is the largest of the four rocky planets, but small next to the giants: 11 Earths fit across Jupiter, and about 1,300 inside it.",
+        "q3": "How far is it to the centre of the Earth?",
+        "a3": "About 6,371 km straight down. The deepest hole ever drilled, the Kola Superdeep Borehole in Russia, reached 12.3 km — about 0.2% of the way."
+      }
     },
     "neutron_star": {
       "name": "Neutron Star",
@@ -728,7 +736,15 @@
         "fact3": "Brightness varies by more than 2 magnitudes over a cycle of roughly 740 days.",
         "fact4": "Lies about 5,900 light-years away in the constellation Scutum."
       },
-      "temperatureNote": "surface"
+      "temperatureNote": "surface",
+      "qa": {
+        "q1": "How many Suns would fit inside UY Scuti?",
+        "a1": "About 750 million, using the 2023 estimate of 909 times the Sun's radius. Older figures of about 1,700 solar radii gave the much-quoted “5 billion Suns”, but those were revised down.",
+        "q2": "If UY Scuti replaced the Sun, how far would it reach?",
+        "a2": "Past Mars and the asteroid belt, about 80% of the way to Jupiter. Mercury, Venus, Earth and Mars would all be inside the star.",
+        "q3": "Is UY Scuti the biggest star?",
+        "a3": "Probably not anymore. Newer distance measurements shrank its estimated size, and a few red supergiants, such as Stephenson 2-18, may be larger. Sizes of these swollen stars with blurry edges are uncertain by tens of percent."
+      }
     },
     "milky_way": {
       "name": "Milky Way",
@@ -2816,6 +2832,12 @@
         "fact4": "Hubble revisited them in 2014 with its newer Wide Field Camera 3; the sharper image was released in January 2015 for Hubble's 25th anniversary.",
         "fact5": "Webb's NIRCam image (October 2022) shows red, newly formed stars at the pillars' edges, estimated to be only a few hundred thousand years old.",
         "fact6": "The finger-like knots at the pillar tips are each larger than our Solar System; the name comes from a phrase in an 1857 sermon by Charles Spurgeon."
+      },
+      "qa": {
+        "q1": "Are the Pillars of Creation still there?",
+        "a1": "Almost certainly. A 2007 suggestion that a supernova blast had already destroyed them — with the news still on its way to us — was not supported by later observations. They are slowly being worn away by ultraviolet light from nearby hot stars, a process that takes a very long time.",
+        "q2": "Can you see the Pillars of Creation with a telescope?",
+        "a2": "You can find the Eagle Nebula (M16), in the constellation Serpens, with binoculars or a small telescope. A large amateur telescope under dark skies shows the pillars as faint dark shapes; the famous colours come from long exposures by Hubble and Webb."
       }
     },
     "kuiper_belt": {
@@ -5079,6 +5101,24 @@
         "a3": "About 150 million km on average — a distance called one astronomical unit. Sunlight takes about 8 minutes 20 seconds to cross it.",
         "q4": "If the Sun were as tall as a door, how big would Earth be?",
         "a4": "Shrink the Sun to a 2 m door and Earth becomes a disc under 2 cm wide — about the size of a coin — standing some 215 m away."
+      }
+    },
+    "earth-vs-moon": {
+      "qa": {
+        "q1": "How many Moons would fit inside Earth?",
+        "a1": "About 50. The Moon is a little over a quarter of Earth's width, so it has only about 1/50 of Earth's volume.",
+        "q2": "How far away is the Moon?",
+        "a2": "On average 384,400 km — about 30 Earths side by side. Light crosses that gap in about 1.3 seconds; the Apollo astronauts took about three days.",
+        "q3": "Is the Moon moving away from Earth?",
+        "a3": "Yes, by about 3.8 cm a year — roughly as fast as your fingernails grow. We know because lasers are bounced off mirrors that the Apollo astronauts left on the Moon."
+      }
+    },
+    "uy-scuti-vs-sun": {
+      "qa": {
+        "q1": "How much bigger is UY Scuti than the Sun?",
+        "a1": "About 900 times wider (2023 estimate). By volume that is roughly 750 million Suns.",
+        "q2": "If UY Scuti replaced the Sun, how far would it reach?",
+        "a2": "Past Mars and the asteroid belt, about 80% of the way to Jupiter."
       }
     }
   }
