@@ -3693,7 +3693,7 @@
     },
     "smallestThingsInTheUniverse": {
       "title": "The Smallest Things in the Universe",
-      "seoTitle": "The Smallest Things in the Universe",
+      "seoTitle": "What Is the Smallest Thing in the Universe? Cells to Quarks",
       "tagline": "From cells to quarks to the Planck length — what is really small, what is point-like, and how we can possibly know.",
       "intro": "Ask what the smallest thing in the universe is and the answer depends on what you mean. The smallest living cells are bacteria a few hundred nanometres across. The smallest objects with a measured size are protons and **neutrons**, under two femtometres wide. The truly fundamental particles — quarks and electrons — have no measured size at all: every experiment so far finds them point-like, and only upper limits exist. Below everything sits the Planck length, a theoretical scale where today's physics stops working. Here is the ladder from top to bottom, with an honest label on each rung.",
       "section1Heading": "The living world: cells, bacteria and viruses",
@@ -3705,7 +3705,18 @@
       "section4Heading": "The Planck length: a limit of theory, not a pixel",
       "section4Body": "The Planck length, about 1.6 × 10⁻³⁵ m, is built from three constants of nature: the speed of light, the gravitational constant and Planck's constant. It is about 10²⁰ times smaller than a proton — roughly as much smaller than a proton as Earth is smaller than the observable universe. Physicists expect that at around this scale the quantum effects of gravity become important, and that general relativity and quantum mechanics, as we currently write them, stop giving trustworthy answers. It is often described as the \"pixel size\" of the universe or the smallest length that can exist. That claim goes beyond the evidence. No experiment has shown that space is grainy; some approaches to quantum gravity, such as loop quantum gravity, suggest a discrete structure near this scale, while others do not. Observations of distant gamma-ray bursts have searched for the tiny differences in the speed of light that the simplest grainy-space models predict, and so far have ruled several of them out. Our most powerful colliders probe distances down to roughly 10⁻¹⁹ m — still several million billion times larger than the Planck length.",
       "section5Heading": "How we measure the very small",
-      "section5Body": "Each step down the scale needs a new tool. The naked eye resolves about 0.1 mm. Ordinary light microscopes are limited by the wavelength of light to about 200 nm — enough to see bacteria, but not most viruses — although super-resolution fluorescence methods, honoured with the 2014 Nobel Prize in Chemistry, push that to tens of nanometres. Electron microscopes use electrons, whose wavelength is far shorter, and the best modern instruments resolve detail finer than 0.1 nm: individual atoms. The scanning tunnelling microscope, invented in 1981 by Gerd Binnig and Heinrich Rohrer, maps single atoms on a surface by feeling them with a sharp tip. Below the atom, nothing can be photographed; sizes are inferred from scattering — firing particles at a target and studying how they bounce. Rutherford found the atomic nucleus this way in 1911 from gold-foil experiments, and Robert Hofstadter used electron scattering in the 1950s to measure the size of the proton. Today's colliders follow the same logic: the higher the energy, the shorter the wavelength, and the finer the detail they can resolve."
+      "section5Body": "Each step down the scale needs a new tool. The naked eye resolves about 0.1 mm. Ordinary light microscopes are limited by the wavelength of light to about 200 nm — enough to see bacteria, but not most viruses — although super-resolution fluorescence methods, honoured with the 2014 Nobel Prize in Chemistry, push that to tens of nanometres. Electron microscopes use electrons, whose wavelength is far shorter, and the best modern instruments resolve detail finer than 0.1 nm: individual atoms. The scanning tunnelling microscope, invented in 1981 by Gerd Binnig and Heinrich Rohrer, maps single atoms on a surface by feeling them with a sharp tip. Below the atom, nothing can be photographed; sizes are inferred from scattering — firing particles at a target and studying how they bounce. Rutherford found the atomic nucleus this way in 1911 from gold-foil experiments, and Robert Hofstadter used electron scattering in the 1950s to measure the size of the proton. Today's colliders follow the same logic: the higher the energy, the shorter the wavelength, and the finer the detail they can resolve.",
+      "qa": {
+        "q1": "What is the smallest thing in the universe?",
+        "a1": "As far as anyone can measure, quarks and electrons. They behave like points with no size at all: experiments only show that they are smaller than about 10⁻¹⁸ m. The smallest thing with a measured size is the proton, about 1.7 × 10⁻¹⁵ m across. Far below both lies the Planck length, 1.6 × 10⁻³⁵ m — not an object, but the scale where today's physics stops working.",
+        "q2": "What is the smallest living thing?",
+        "a2": "The smallest bacteria, such as Mycoplasma, are about 0.2–0.3 micrometres across — around 300 of them would fit across the width of a human hair. Viruses are smaller still (the tiniest about 17 nm), but most biologists don't count them as alive, because they can't reproduce on their own.",
+        "q3": "What is the smallest thing you can see?",
+        "a3": "With the naked eye, about 0.1 mm — a thin hair or a large grain of pollen. An ordinary light microscope reaches about 200 nm, enough for bacteria. Electron microscopes go down to single atoms, about 0.1 nm, and nothing smaller has ever been seen as an image.",
+        "q4": "What is smaller than an atom?",
+        "a4": "Its nucleus, tens of thousands of times smaller than the atom itself — if an atom were a football stadium, the nucleus would be a pea in the middle. The nucleus is made of protons and neutrons, which are made of quarks; the electrons around it are, as far as we know, points."
+      },
+      "metaDescription": "The smallest things known are quarks and electrons — points with no measurable size, under 10⁻¹⁸ m. Then protons, atoms, viruses and cells, and how we measure them."
     },
     "largestThingsInTheUniverse": {
       "title": "The Largest Things in the Universe",
@@ -3826,7 +3837,8 @@
     "intro": "Overview",
     "relatedStops": "Related",
     "sourcesHeading": "Sources",
-    "heroCredit": "Image: {credit}"
+    "heroCredit": "Image: {credit}",
+    "qaHeading": "Quick answers"
   },
   "glossary": {
     "quantum": {

@@ -218,15 +218,22 @@ export function stopTitle(stop: Stop, locale: Locale): string {
 
 const MAX_HAND_QA = 4;
 
-/** Optional per-topic Q&A pairs written in the locale files. */
-export function handWrittenQa(stop: Stop, locale: Locale): SizeFaqItem[] {
+/**
+ * Optional hand-written Q&A pairs under "<i18nKey>.qa" (q1/a1 … q4/a4),
+ * for topics and guides alike.
+ */
+export function qaFromKey(i18nKey: string, locale: Locale): SizeFaqItem[] {
   const items: SizeFaqItem[] = [];
   for (let i = 1; i <= MAX_HAND_QA; i++) {
-    const q = tServerOptional(locale, `${stop.i18nKey}.qa.q${i}`);
-    const a = tServerOptional(locale, `${stop.i18nKey}.qa.a${i}`);
+    const q = tServerOptional(locale, `${i18nKey}.qa.q${i}`);
+    const a = tServerOptional(locale, `${i18nKey}.qa.a${i}`);
     if (q && a) items.push({ q, a });
   }
   return items;
+}
+
+function handWrittenQa(stop: Stop, locale: Locale): SizeFaqItem[] {
+  return qaFromKey(stop.i18nKey, locale);
 }
 
 export function buildSizeFaq(stop: Stop, locale: Locale): SizeFaqItem[] {

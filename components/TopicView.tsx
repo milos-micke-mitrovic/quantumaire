@@ -13,6 +13,8 @@ import { GuideHero } from "./GuideHero";
 import { GuideKeyNumbers } from "./GuideKeyNumbers";
 import { Sources } from "./Sources";
 import { StopCard } from "./StopCard";
+import { StopSizeFaq } from "./StopSizeFaq";
+import { qaFromKey } from "@/lib/sizeFaq";
 
 interface TopicViewProps {
   topic: Topic;
@@ -164,6 +166,12 @@ export function TopicView({ topic, locale }: TopicViewProps) {
           </section>
         ))}
       </div>
+
+      <StopSizeFaq
+        locale={locale}
+        heading={t("topicView.qaHeading")}
+        items={qaFromKey(topic.i18nKey, locale)}
+      />
 
       {related.length > 0 && (
         <section className="mt-10">

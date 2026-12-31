@@ -3693,7 +3693,7 @@
     },
     "smallestThingsInTheUniverse": {
       "title": "Najmanje stvari u svemiru",
-      "seoTitle": "Najmanje stvari u svemiru",
+      "seoTitle": "Šta je najmanja stvar u svemiru? Od ćelija do kvarkova",
       "tagline": "Od ćelija do kvarkova i Plankove dužine — šta je zaista malo, šta je tačkasto i kako to uopšte možemo da znamo.",
       "intro": "Pitajte šta je najmanja stvar u svemiru i odgovor zavisi od toga šta tačno mislite. Najmanje žive ćelije su bakterije široke nekoliko stotina nanometara. Najmanji objekti sa izmerenom veličinom su protoni i **neutroni**, široki manje od dva femtometra. Zaista fundamentalne čestice — kvarkovi i elektroni — uopšte nemaju izmerenu veličinu: svaki dosadašnji eksperiment pokazuje da su tačkaste, i postoje samo gornje granice. Ispod svega nalazi se Plankova dužina, teorijska razmera na kojoj današnja fizika prestaje da važi. Evo lestvice od vrha do dna, sa poštenom oznakom na svakoj prečki.",
       "section1Heading": "Živi svet: ćelije, bakterije i virusi",
@@ -3705,7 +3705,18 @@
       "section4Heading": "Plankova dužina: granica teorije, a ne piksel",
       "section4Body": "Plankova dužina, oko 1,6 × 10⁻³⁵ m, sastavljena je od tri prirodne konstante: brzine svetlosti, gravitacione konstante i Plankove konstante. Oko 10²⁰ puta je manja od protona — otprilike onoliko puta manja od protona koliko je Zemlja manja od vidljivog svemira. Fizičari očekuju da na otprilike ovoj razmeri kvantni efekti gravitacije postaju važni i da opšta teorija relativnosti i kvantna mehanika, onakve kakvim ih danas zapisujemo, prestaju da daju pouzdane odgovore. Često se opisuje kao „veličina piksela“ svemira ili najmanja dužina koja može da postoji. Ta tvrdnja ide dalje od dokaza. Nijedan eksperiment nije pokazao da je prostor zrnast; neki pristupi kvantnoj gravitaciji, poput petljaste kvantne gravitacije, nagoveštavaju diskretnu strukturu blizu ove razmere, a drugi ne. Posmatranja dalekih gama-bljeskova tražila su sićušne razlike u brzini svetlosti koje predviđaju najjednostavniji modeli zrnastog prostora, i do sada su nekoliko takvih modela isključila. Naši najmoćniji sudarači ispituju rastojanja do otprilike 10⁻¹⁹ m — što je i dalje nekoliko miliona milijardi puta više od Plankove dužine.",
       "section5Heading": "Kako merimo veoma malo",
-      "section5Body": "Svaki korak niz razmeru zahteva novi alat. Golo oko razaznaje oko 0,1 mm. Obični svetlosni mikroskopi ograničeni su talasnom dužinom svetlosti na oko 200 nm — dovoljno da se vide bakterije, ali ne i većina virusa — mada metode fluorescentne mikroskopije superrezolucije, nagrađene Nobelovom nagradom za hemiju 2014, tu granicu spuštaju na desetine nanometara. Elektronski mikroskopi koriste elektrone, čija je talasna dužina daleko kraća, a najbolji savremeni instrumenti razaznaju detalje finije od 0,1 nm: pojedinačne atome. Skenirajući tunelski mikroskop, koji su 1981. izumeli Gerd Binig i Hajnrih Rorer, mapira pojedinačne atome na površini tako što ih „opipava“ oštrim vrhom. Ispod atoma ništa ne može da se fotografiše; veličine se zaključuju iz rasejanja — gađanjem mete česticama i proučavanjem kako se odbijaju. Raderford je tako 1911. otkrio atomsko jezgro, na osnovu eksperimenata sa zlatnom folijom, a Robert Hofstadter je 1950-ih rasejanjem elektrona izmerio veličinu protona. Današnji sudarači slede istu logiku: što je energija veća, talasna dužina je kraća, a detalji koje mogu da razaznaju finiji."
+      "section5Body": "Svaki korak niz razmeru zahteva novi alat. Golo oko razaznaje oko 0,1 mm. Obični svetlosni mikroskopi ograničeni su talasnom dužinom svetlosti na oko 200 nm — dovoljno da se vide bakterije, ali ne i većina virusa — mada metode fluorescentne mikroskopije superrezolucije, nagrađene Nobelovom nagradom za hemiju 2014, tu granicu spuštaju na desetine nanometara. Elektronski mikroskopi koriste elektrone, čija je talasna dužina daleko kraća, a najbolji savremeni instrumenti razaznaju detalje finije od 0,1 nm: pojedinačne atome. Skenirajući tunelski mikroskop, koji su 1981. izumeli Gerd Binig i Hajnrih Rorer, mapira pojedinačne atome na površini tako što ih „opipava“ oštrim vrhom. Ispod atoma ništa ne može da se fotografiše; veličine se zaključuju iz rasejanja — gađanjem mete česticama i proučavanjem kako se odbijaju. Raderford je tako 1911. otkrio atomsko jezgro, na osnovu eksperimenata sa zlatnom folijom, a Robert Hofstadter je 1950-ih rasejanjem elektrona izmerio veličinu protona. Današnji sudarači slede istu logiku: što je energija veća, talasna dužina je kraća, a detalji koje mogu da razaznaju finiji.",
+      "qa": {
+        "q1": "Šta je najmanja stvar u svemiru?",
+        "a1": "Koliko god možemo da izmerimo — kvarkovi i elektroni. Ponašaju se kao tačke bez ikakve veličine: eksperimenti pokazuju samo da su manji od oko 10⁻¹⁸ m. Najmanja stvar sa izmerenom veličinom je proton, širok oko 1,7 × 10⁻¹⁵ m. Daleko ispod oba je Plankova dužina, 1,6 × 10⁻³⁵ m — to nije objekat, već razmera na kojoj današnja fizika prestaje da važi.",
+        "q2": "Šta je najmanje živo biće?",
+        "a2": "Najmanje bakterije, poput mikoplazme, široke su oko 0,2–0,3 mikrometra — oko 300 bi ih stalo preko širine ljudske vlasi. Virusi su još manji (najsitniji oko 17 nm), ali ih većina biologa ne smatra živim, jer ne mogu sami da se razmnožavaju.",
+        "q3": "Koja je najmanja stvar koju možemo da vidimo?",
+        "a3": "Golim okom oko 0,1 mm — tanka vlas ili veće zrno polena. Običan svetlosni mikroskop doseže oko 200 nm, dovoljno za bakterije. Elektronski mikroskopi stižu do pojedinačnih atoma, oko 0,1 nm, i ništa manje nikada nije snimljeno kao slika.",
+        "q4": "Šta je manje od atoma?",
+        "a4": "Njegovo jezgro, desetine hiljada puta manje od samog atoma — kada bi atom bio fudbalski stadion, jezgro bi bilo zrno graška u sredini. Jezgro čine protoni i neutroni, a njih kvarkovi; elektroni oko jezgra su, koliko znamo, tačke."
+      },
+      "metaDescription": "Najmanje poznate stvari su kvarkovi i elektroni — tačke bez merljive veličine, manje od 10⁻¹⁸ m. Zatim protoni, atomi, virusi i ćelije, i kako ih merimo."
     },
     "largestThingsInTheUniverse": {
       "title": "Najveće stvari u svemiru",
@@ -3826,7 +3837,8 @@
     "intro": "Pregled",
     "relatedStops": "Povezano",
     "sourcesHeading": "Izvori",
-    "heroCredit": "Slika: {credit}"
+    "heroCredit": "Slika: {credit}",
+    "qaHeading": "Kratki odgovori"
   },
   "glossary": {
     "quantum": {

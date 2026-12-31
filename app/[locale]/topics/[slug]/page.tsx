@@ -9,6 +9,7 @@ import {
   articleJsonLd,
   breadcrumbJsonLd,
   buildPageMetadata,
+  faqJsonLd,
   fitDescription,
   LOCALES,
   ogImageUrl,
@@ -16,6 +17,7 @@ import {
 import type { Locale } from "@/lib/types";
 import { I18nExtend } from "@/lib/i18n";
 import { stripInline } from "@/lib/inlineMarkdown";
+import { qaFromKey } from "@/lib/sizeFaq";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -66,6 +68,7 @@ export default async function TopicPage({ params }: PageProps) {
   const title = tServer(typed, `${topic.i18nKey}.title`);
   const tagline = tServer(typed, `${topic.i18nKey}.tagline`);
   const intro = stripInline(tServer(typed, `${topic.i18nKey}.intro`));
+  const qa = qaFromKey(topic.i18nKey, typed);
 
   const articleLd = {
     ...articleJsonLd(typed, `topics/${slug}`, {
@@ -100,6 +103,7 @@ export default async function TopicPage({ params }: PageProps) {
             { name: tServer(typed, "topicsIndex.title"), path: "topics" },
             { name: title, path: `topics/${slug}` },
           ]),
+          ...(qa.length > 0 ? [faqJsonLd(qa)] : []),
         ]}
       />
       {/* The guide text renders on the server; the client only needs the
