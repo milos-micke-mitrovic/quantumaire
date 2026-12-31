@@ -417,3 +417,10 @@ Dumped every generated sentence (size FAQ ×2 locales, 25 compare pairs, distanc
 - Reading-time pill on its own line below `sm` (StopDetail), so near-full chip rows don't flip line count on font swap. SR topics whose header lines change on swap at 412 px: ~24 → 5 (360 px: 14 — long names/taglines).
 - Lighthouse 12.8.2 (owner allowed npx lighthouse; mobile, live): accessibility / best practices / SEO 100 on home, topic (EN+SR), guide, compare, converter. Performance 81–93 (simulated) — LCP 3.0–4.1 s. With real (devtools) throttling the LCP image has ~0 render delay; its download takes 1.8–3 s because on slow 4G it shares bandwidth with ~230 KB JS + fonts. Images already q72 WebP at the right width (w640 at 1.75 DPR); GA already lazyOnload. No cheap win left; bigger ones would mean cutting client JS.
 
+
+## 2026-12-31 — growth round starts; GSC indexing; long-tail Q&A
+- Owner's brief: Claude runs growth end to end, goal = visitors, $0 budget. Plan: round 11 in `docs/NEXT-PLAN.md`.
+- Instagram suspended again 2026-12-19 ("fraud and deception") after browser-automated Business Suite scheduling; owner appeals from the phone. No more Meta automation.
+- Traffic (CF Web Analytics): ~15 visits/day, best day 29; no referrers at all. GSC (3 mo): 373 impressions, 0 clicks, avg position 62; 81 indexed / 424 not.
+- GSC indexing: 11 URLs (queue resumes with /en/tag/biology).
+- New optional `<topic>.qa.q1/a1…q4/a4` (lib/sizeFaq.ts `handWrittenQa`): hand-written answers to GSC questions lead the quick-answers block and FAQPage JSON-LD. 13 topics, EN + SR.

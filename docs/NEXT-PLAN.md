@@ -1,4 +1,48 @@
-# Next plan (round 10, written 2026-11-24)
+# Growth plan (round 11, written 2026-12-31)
+
+**Goal (owner, 2026-12-31):** as many visitors as possible; money comes
+later, once there is an audience. Claude runs it end to end (dev, SEO,
+social, analytics) and picks the next item itself. $0 budget — no paid
+tools, ads or services. The owner won't post in communities or ask anyone
+for links, and Claude does no Meta automation (Instagram was suspended twice).
+
+**Where we stand (2026-12-31):** ~15 real visits/day (CF Web Analytics),
+every visit without a referrer. GSC 3 months: 373 impressions, 0 clicks,
+average position 62; 81 pages indexed, 424 not. Rankings are page 6–10,
+so the fix is ranking (long-tail questions + indexing), not snippets.
+Non-English queries show up (es, pt, it, ko, ar, bn, el).
+
+## 1. Long-tail questions (ongoing, weekly)
+
+- [x] `<topic>.qa.q1/a1…q4/a4` hand-written answers to questions from GSC,
+      first in the quick-answers block + FAQPage JSON-LD. 2026-12-31: photon,
+      quark, saturn_rings, neutron, muon, neutrino, string_theory,
+      time_dilation, visible_light, wormhole, big_bang, quantum_computing,
+      nazca_lines.
+- [ ] Weekly: read GSC queries (Performance → 250 rows), add qa for new
+      question clusters; guides and compare pages too (smallest-things guide
+      has the most impressions, sun-vs-earth next).
+- [ ] Re-check positions of the 13 topics above ~2027-01-21.
+
+## 2. Indexing (daily)
+
+- [ ] ~11 URLs/day via the gsc-indexing skill until the queue is empty.
+
+## 3. YouTube as a traffic source
+
+- [ ] One long video (3–5 min, "Planck length to the edge of the universe")
+      from the video pipeline, site link first line of the description +
+      pinned comment; Shorts link to it as related video.
+- [ ] Keep Shorts at ~3/week on YouTube (batch 4 after Jan 15).
+
+## 4. A third language (biggest $0 bet — decide after block 1 data)
+
+- [ ] Spanish (es): ~5,000 locale lines to translate, Locale type,
+      middleware, hreflang, sitemap. Less competition than English for
+      "lo más pequeño del universo"-type searches. Start only if the i18n
+      plumbing for a third locale is small; translate in batches by category.
+
+# Done: round 10, written 2026-11-24)
 
 **Direction:** same as rounds 8–9 (cosmos + micro/quantum + ancient sky
 stories; no new animals/modern structures; no quiz/game features). Owner
