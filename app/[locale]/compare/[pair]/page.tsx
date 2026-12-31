@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ComparePairTool } from "@/components/ComparePage";
+import { StopSizeFaq } from "@/components/StopSizeFaq";
+import { qaFromKey } from "@/lib/sizeFaq";
 import { ComparePairLinks } from "@/components/ComparePairLinks";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -52,6 +54,8 @@ export default async function ComparePairPage({ params }: PageProps) {
   const typed = locale as Locale;
   const [first, second] = stops;
   const d = describePair(typed, first, second);
+  // Hand-written answers to searched questions: "pairs.<pair>.qa.q1" …
+  const qa = qaFromKey(`pairs.${pair}`, typed);
 
   const topicLink = (s: Stop) => (
     <Link
@@ -103,7 +107,7 @@ export default async function ComparePairPage({ params }: PageProps) {
             { name: tServer(typed, "common.compare"), path: "compare" },
             { name: d.title, path: `compare/${pair}` },
           ]),
-          faqJsonLd([{ q: d.faqQ, a: d.lines.join(" ") }]),
+          faqJsonLd([{ q: d.faqQ, a: d.lines.join(" ") }, ...qa]),
         ]}
       />
       {/* The pair is fixed by the path, so the whole tool server-renders. */}
@@ -117,6 +121,15 @@ export default async function ComparePairPage({ params }: PageProps) {
           header={header}
         />
       </I18nExtend>
+      {qa.length > 0 && (
+        <div className="mx-auto w-full max-w-5xl px-5 pb-12 sm:px-8">
+          <StopSizeFaq
+            locale={typed}
+            heading={tServer(typed, "topicView.qaHeading")}
+            items={qa}
+          />
+        </div>
+      )}
       <ComparePairLinks locale={typed} exclude={pair} />
       <SiteFooter locale={typed} />
     </>

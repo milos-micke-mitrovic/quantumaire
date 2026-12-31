@@ -144,6 +144,7 @@ const PAGE_ONLY_SECTIONS = new Set([
   "seo",
   "faq",
   "tagPages",
+  "pairs",
 ]);
 
 /**

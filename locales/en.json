@@ -5067,5 +5067,19 @@
       "intro": "Only three objects are known for certain to have come from another star and passed through the Solar System too fast for the Sun to keep them. ʻOumuamua (2017) was a dark, elongated body perhaps 400 metres long with no visible tail; 2I/Borisov (2019) was a true comet with a nucleus under a kilometre wide; 3I/ATLAS (2025), the fastest of the three, has a nucleus about 2.6 km across and may be older than the Sun.",
       "metaDescription": "The three known visitors from other stars compared: ʻOumuamua (about 400 m), comet 2I/Borisov (under 1 km) and 3I/ATLAS (about 2.6 km), the fastest and probably the oldest."
     }
+  },
+  "pairs": {
+    "sun-vs-earth": {
+      "qa": {
+        "q1": "How many Earths would fit inside the Sun?",
+        "a1": "About 1.3 million, if you could melt them down and pour them in. Packed in as solid balls, with gaps between them, it would be closer to a million.",
+        "q2": "How much heavier is the Sun than Earth?",
+        "a2": "About 333,000 times. The Sun holds 99.86% of all the mass in the Solar System — Earth and the other planets are crumbs left over.",
+        "q3": "How far is the Sun from Earth?",
+        "a3": "About 150 million km on average — a distance called one astronomical unit. Sunlight takes about 8 minutes 20 seconds to cross it.",
+        "q4": "If the Sun were as tall as a door, how big would Earth be?",
+        "a4": "Shrink the Sun to a 2 m door and Earth becomes a disc under 2 cm wide — about the size of a coin — standing some 215 m away."
+      }
+    }
   }
 }

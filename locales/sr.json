@@ -5067,5 +5067,19 @@
       "intro": "Poznata su samo tri objekta za koja se pouzdano zna da su došla od neke druge zvezde i prošla kroz Sunčev sistem prebrzo da bi ih Sunce zadržalo. Oumuamua (2017) bio je tamno, izduženo telo, dugo možda 400 metara, bez vidljivog repa; 2I/Borisov (2019) bila je prava kometa sa jezgrom širokim manje od kilometra; 3I/ATLAS (2025), najbrži od tri, ima jezgro široko oko 2,6 km i možda je stariji od Sunca.",
       "metaDescription": "Tri poznata posetioca sa drugih zvezda: Oumuamua (oko 400 m), kometa 2I/Borisov (manje od 1 km) i 3I/ATLAS (oko 2,6 km), najbrži i verovatno najstariji od njih."
     }
+  },
+  "pairs": {
+    "sun-vs-earth": {
+      "qa": {
+        "q1": "Koliko bi Zemalja stalo u Sunce?",
+        "a1": "Oko 1,3 miliona, kada biste mogli da ih istopite i sipate unutra. Spakovane kao čvrste lopte, sa prazninama između, bilo bi ih bliže milionu.",
+        "q2": "Koliko je Sunce teže od Zemlje?",
+        "a2": "Oko 333.000 puta. Sunce sadrži 99,86% ukupne mase Sunčevog sistema — Zemlja i ostale planete su ostale mrvice.",
+        "q3": "Koliko je Sunce udaljeno od Zemlje?",
+        "a3": "U proseku oko 150 miliona km — ta razdaljina se zove jedna astronomska jedinica. Sunčevoj svetlosti treba oko 8 minuta i 20 sekundi da je pređe.",
+        "q4": "Da je Sunce visoko kao vrata, koliko bi bila velika Zemlja?",
+        "a4": "Smanjite Sunce na vrata od 2 m i Zemlja postaje krug širok manje od 2 cm — otprilike kao novčić — udaljen oko 215 m."
+      }
+    }
   }
 }
