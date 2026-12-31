@@ -1,4 +1,5 @@
-// Render a vertical short (1080×1920, 30 fps) with its soundtrack.
+// Render a vertical short (1080×1920, 30 fps) with its soundtrack — or any
+// size a clip asks for via `viewport` (clip-wide.html is 1920×1080).
 //   node video/render.mjs [clip] [en|sr]   → video/out/<out>.mp4 + <out>.txt
 //   node video/render.mjs en               → the original scale clip (scale-en.mp4)
 // Clips live in video/clips/<name>.mjs and return {template, out, data, images, meta}.
@@ -25,7 +26,7 @@ const topic = (id) => {
   const key = s.i18nKey.split(".")[1];
   const credit = (s.image.credit ?? "").replace(/\s+/g, " ");
   return {
-    id, name: loc.stops[key].name, badge: s.badge, sizeMeters: s.sizeMeters,
+    id, name: loc.stops[key].name, tagline: loc.stops[key].tagline, badge: s.badge, sizeMeters: s.sizeMeters,
     img: "../public" + s.image.src, credit,
     crop: !credit, // uncredited = AI illustration with a watermark corner: zoom past it
   };
@@ -49,7 +50,7 @@ rmSync(framesDir, { recursive: true, force: true });
 mkdirSync(framesDir, { recursive: true });
 
 const browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch());
-const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+const page = await browser.newPage({ viewport: clip.viewport ?? { width: 1080, height: 1920 } });
 await page.addInitScript((d) => { window.__DATA__ = d; }, clip.data);
 await page.goto(pathToFileURL(join(root, "video", clip.template)).href);
 await page.evaluate(async () => {
