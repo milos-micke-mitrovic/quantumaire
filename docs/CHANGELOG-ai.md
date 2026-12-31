@@ -424,3 +424,4 @@ Dumped every generated sentence (size FAQ ×2 locales, 25 compare pairs, distanc
 - Traffic (CF Web Analytics): ~15 visits/day, best day 29; no referrers at all. GSC (3 mo): 373 impressions, 0 clicks, avg position 62; 81 indexed / 424 not.
 - GSC indexing: 11 URLs (queue resumes with /en/tag/biology).
 - New optional `<topic>.qa.q1/a1…q4/a4` (lib/sizeFaq.ts `handWrittenQa`): hand-written answers to GSC questions lead the quick-answers block and FAQPage JSON-LD. 13 topics, EN + SR.
+- Q&A extended to guides (`topics.<key>.qa`, "Quick answers") and compare pages (`pairs.<pair>.qa`, kept out of the client dictionary). Smallest-things guide: seoTitle "What Is the Smallest Thing in the Universe? Cells to Quarks", direct-answer meta, 4 answers; sun-vs-earth: 4 answers. All EN + SR, live.

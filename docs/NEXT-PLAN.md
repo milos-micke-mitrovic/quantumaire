@@ -19,6 +19,10 @@ Non-English queries show up (es, pt, it, ko, ar, bn, el).
       quark, saturn_rings, neutron, muon, neutrino, string_theory,
       time_dilation, visible_light, wormhole, big_bang, quantum_computing,
       nazca_lines.
+- [x] Guides (`topics.<key>.qa`) and compare pages (`pairs.<pair>.qa`,
+      server-only) render the same block + JSON-LD. 2026-12-31:
+      smallest-things guide (question seoTitle + direct-answer meta, 4 Q&A),
+      sun-vs-earth (4 Q&A).
 - [ ] Weekly: read GSC queries (Performance → 250 rows), add qa for new
       question clusters; guides and compare pages too (smallest-things guide
       has the most impressions, sun-vs-earth next).
