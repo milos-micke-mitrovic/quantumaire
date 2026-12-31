@@ -4,17 +4,6 @@ Quota ≈ 10 "Request indexing" per day. Sitemap: https://quantumaire.space/site
 
 ## Queue (next first)
 
-- https://quantumaire.space/en/stop/dendera_zodiac (new 2026-11-24)
-- https://quantumaire.space/en/stop/dresden_codex (new 2026-11-24)
-- https://quantumaire.space/en/compare/pyramid-vs-pyramid-of-the-sun (new 2026-11-24)
-- https://quantumaire.space/en/compare/pyramid-of-the-sun-vs-el-castillo (new 2026-11-24)
-- https://quantumaire.space/en/stop/multiverse
-- https://quantumaire.space/en/stop/tardigrade
-- https://quantumaire.space/en/stop/blue_whale
-- https://quantumaire.space/en/stop/mount_everest
-- https://quantumaire.space/en/tools/scale
-- https://quantumaire.space/en/topics/black-holes
-- https://quantumaire.space/en/topics/stars
 - https://quantumaire.space/en/tag/biology
 - https://quantumaire.space/en/category/forces-and-spacetime
 - https://quantumaire.space/en/category/life-and-earth
@@ -123,3 +112,6 @@ Quota ≈ 10 "Request indexing" per day. Sitemap: https://quantumaire.space/site
 - 2026-12-14: /en/stop/{ganymede,oumuamua,voyager1,atlas_3i,borisov,io,enceladus,standard_model,photon,neutron}; /en/compare/ganymede-vs-mercury (11 accepted; video-related pages first). All were "URL is unknown to Google"; sitemap last read Dec 9 (504 pages, Success). Resume with gobekli_tepe.
 - 2026-12-15 (~10:30): /en/stop/{gobekli_tepe,nazca_lines,angkor_wat,planet_nine,quantum_computing,superconductivity,muon,pyramid_of_the_sun};
   /en/compare/{pyramid-vs-angkor-wat,ganymede-vs-moon}; /en/tag/interstellar — then "Quota Exceeded" on dendera_zodiac (11 accepted; ganymede-vs-moon + planet_nine confirmations not seen, count implies accepted). GSC is now under /u/0. Resume with dendera_zodiac.
+- 2026-12-31: /en/stop/{dendera_zodiac,dresden_codex,multiverse,tardigrade,blue_whale,mount_everest};
+  /en/compare/{pyramid-vs-pyramid-of-the-sun,pyramid-of-the-sun-vs-el-castillo}; /en/tools/scale; /en/topics/{black-holes,stars}
+  — then "Quota Exceeded" on /en/tag/biology (11 accepted; all were "URL is unknown to Google"). GSC overview: 81 indexed / 424 not indexed. Resume with /en/tag/biology.
