@@ -39,8 +39,10 @@ Non-English queries show up (es, pt, it, ko, ar, bn, el).
       pinned comment; Shorts link to it as related video.
       2026-12-31: rendered (video/clips/scale-long.mjs, clip-wide.html, 3:07,
       48 topics, chapters, thumbnail) → ~/Desktop/quantumaire-long-video/.
-- [ ] After the owner uploads: fill title/description/thumbnail in Studio,
-      pin a comment with the link, set it as related video on the Shorts.
+- [x] Published 2026-12-31 (owner "go"): youtu.be/8oavHGQG0fg — title,
+      description (link first + chapters), thumbnail, pinned comment with the
+      link; all 19 Shorts (published + scheduled) have it as related video.
+      Re-check views ~2027-01-07.
 - [ ] Keep Shorts at ~3/week on YouTube (batch 4 after Jan 15).
 
 ## 4. A third language (biggest $0 bet — decide after block 1 data)
