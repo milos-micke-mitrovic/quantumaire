@@ -52,6 +52,8 @@ const SIZES = {
   laniakea_supercluster: ["520 million light-years", "520 miliona svetlosnih godina"],
   observable_universe: ["93 billion light-years", "93 milijarde svetlosnih godina"],
 };
+// Chapter starts = item index × 3.8 s (YouTube needs ≥ 10 s per chapter).
+const CHAPTERS = `${"▶ Every topic, with facts and sources: https://quantumaire.space"}\n\nChapters:\n0:00 Particles & the Planck length\n0:15 Atoms & molecules\n0:30 Viruses & cells\n0:53 Tiny animals to humans\n1:12 Landmarks & mountains\n1:38 Moons & planets\n2:09 Stars\n2:20 Solar System & light-years\n2:32 Nebulae & star clusters\n2:43 Galaxies to the observable universe`;
 const HOOK = {
   en: "From the Planck length to the <em>edge of the universe</em>",
   sr: "Od Plankove dužine do <em>ivice svemira</em>",
@@ -74,7 +76,7 @@ export default function scaleLong({ lang, topic, common }) {
       title: "From the Planck Length to the Edge of the Universe — 48 Things Compared by Size",
       description:
         "A journey through 61 powers of ten, from the smallest length physics can talk about to the whole observable universe — every size checked, and every topic labelled by how sure science is (fact, established theory, probable theory or speculative).\n\n" +
-        names.join(" → ") + "\n\n" +
+        CHAPTERS + "\n\n" + names.join(" → ") + "\n\n" +
         "Each one has its own page with facts, comparisons and sources on quantumaire.space — free, no sign-up.",
       tags: "#science #space #universe #scalecomparison #physics #astronomy",
     },
