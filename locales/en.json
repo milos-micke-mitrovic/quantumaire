@@ -559,6 +559,14 @@
         "fact3": "Always confined inside hadrons — never observed alone.",
         "fact4": "Proposed independently by Gell-Mann and Zweig in 1964.",
         "fact5": "Counterintuitive — climbing scale by powers of ten, you reach the edge of the observable universe in about 27 jumps from a human, but only 18 jumps down to a quark. We are closer in scale to a quark than to the cosmic horizon."
+      },
+      "qa": {
+        "q1": "Do quarks have mass?",
+        "a1": "Yes, but surprisingly little. The two quarks in ordinary matter, up and down, weigh only a few MeV each — together about 1% of a proton's mass. The other 99% is the energy of the gluons and the quarks' motion inside the proton (E = mc²). The heaviest, the top quark, weighs nearly as much as a whole gold atom.",
+        "q2": "Has anyone measured the size of a quark?",
+        "a2": "No — in every experiment so far, quarks behave like points. Particle colliders only tell us that if a quark has any size, it is smaller than about 10⁻¹⁸ m, more than 1,000 times smaller than a proton. The size on Quantumaire's scale is that upper limit, not a measured width.",
+        "q3": "Can a quark exist on its own?",
+        "a3": "No. Quarks always come in groups — three in a proton or neutron, a quark and an antiquark in a meson. Pulling two apart takes so much energy that it creates new quarks instead of freeing one. Physicists call this confinement."
       }
     },
     "proton": {
@@ -1385,7 +1393,11 @@
         "fact3": "Six months on the ISS leaves an astronaut about 0.005 s younger.",
         "fact4": "In 2010, optical clocks detected the effect over a 33 cm height difference."
       },
-      "metaDescription": "Moving clocks and clocks deep in gravity tick slower. Time dilation is measured every day: GPS satellites would drift 38 µs a day without it."
+      "metaDescription": "Moving clocks and clocks deep in gravity tick slower. Time dilation is measured every day: GPS satellites would drift 38 µs a day without it.",
+      "qa": {
+        "q1": "Why does time dilation happen?",
+        "a1": "Because light moves at the same speed for everyone. If a moving observer and a standing one must both measure the same speed of light, their clocks have to tick at different rates. Gravity slows clocks too: the clocks on GPS satellites run about 38 microseconds a day fast and are corrected, or your map would drift by kilometres."
+      }
     },
     "gravitational_waves": {
       "name": "Gravitational Waves",
@@ -1421,7 +1433,11 @@
         "fact3": "Traversable designs need negative-energy 'exotic matter'.",
         "fact4": "No wormhole has ever been observed."
       },
-      "metaDescription": "General relativity allows shortcuts through spacetime, but keeping one open needs exotic matter that may not exist. What physics really says."
+      "metaDescription": "General relativity allows shortcuts through spacetime, but keeping one open needs exotic matter that may not exist. What physics really says.",
+      "qa": {
+        "q1": "Are wormholes possible?",
+        "a1": "On paper, yes: Einstein's general relativity allows them. In practice no one knows. Keeping a wormhole open would need “exotic matter” with negative energy, which has never been found in usable amounts, and no wormhole has ever been observed."
+      }
     },
     "big_bang": {
       "name": "The Big Bang",
@@ -1439,7 +1455,11 @@
         "fact3": "First atoms formed about 380,000 years after the Big Bang.",
         "fact4": "The name was coined in 1949 by Fred Hoyle — a sceptic of the idea."
       },
-      "metaDescription": "The Big Bang wasn't an explosion in space but space itself expanding from a hot, dense state 13.8 billion years ago. The evidence, explained."
+      "metaDescription": "The Big Bang wasn't an explosion in space but space itself expanding from a hot, dense state 13.8 billion years ago. The evidence, explained.",
+      "qa": {
+        "q1": "How did the Big Bang happen?",
+        "a1": "Nobody knows what started it. The Big Bang theory describes how the universe expanded and cooled from an extremely hot, dense state 13.8 billion years ago — and that part is backed by strong evidence. What caused that state, or whether there was a “before”, is still an open question."
+      }
     },
     "multiverse": {
       "name": "Multiverse",
@@ -1475,7 +1495,11 @@
         "fact3": "Witten won the 1990 Fields Medal — the only physicist ever to receive it.",
         "fact4": "No experimental confirmation; the LHC has found no superpartners so far."
       },
-      "metaDescription": "String theory says the smallest building blocks may be tiny vibrating strings, uniting gravity with quantum physics. Elegant, but still untested."
+      "metaDescription": "String theory says the smallest building blocks may be tiny vibrating strings, uniting gravity with quantum physics. Elegant, but still untested.",
+      "qa": {
+        "q1": "Has string theory been proven?",
+        "a1": "No. String theory is mathematically rich, but it has not made a prediction that today's experiments can check. Its strings would be near the Planck length, far below what any collider can probe — which is why Quantumaire labels it speculative."
+      }
     },
     "m87_black_hole": {
       "name": "M87*",
@@ -1542,7 +1566,11 @@
         "fact7": "Your body gives off about 4,000 neutrinos a second, from radioactive potassium-40.",
         "fact8": "In 2025 the KM3NeT sea-floor telescope reported the most energetic neutrino ever seen: about 220 PeV."
       },
-      "metaDescription": "Neutrinos are ghostly, almost massless particles: 65 billion from the Sun cross every square centimetre of you each second. What they are, simply explained."
+      "metaDescription": "Neutrinos are ghostly, almost massless particles: 65 billion from the Sun cross every square centimetre of you each second. What they are, simply explained.",
+      "qa": {
+        "q1": "Does a neutrino have mass?",
+        "a1": "Yes, but a tiny one: at most about 0.45 eV — more than a million times lighter than an electron. For decades physicists thought neutrinos had no mass at all; the discovery that they change type in flight proved they must have some (Nobel Prize 2015)."
+      }
     },
     "mariana_trench": {
       "name": "Mariana Trench",
@@ -2879,6 +2907,14 @@
         "fact4": "Mass: 1.54 ± 0.49 × 10¹⁹ kg, measured from Cassini's 22 dives between Saturn and the rings in 2017 — about 0.41 times the mass of the moon Mimas.",
         "fact5": "Gaps and faint rings: the Cassini Division between the A and B rings is about 4,700 km wide (some sources say 4,800 km). Beyond the main rings, the faint E ring, fed by the icy jets of Enceladus, reaches from about 180,000 to 480,000 km from Saturn and is more than 2,000 km thick.",
         "fact6": "Age: an open question. Cassini's mass measurement and the rings' clean ice suggested an age of only 10–100 million years; a 2024 study in Nature Geoscience argued that incoming dust mostly vaporises instead of darkening the ice, so the rings could be billions of years old. Ice slowly raining onto Saturn could make them disappear within roughly 100–300 million years."
+      },
+      "qa": {
+        "q1": "How thick are Saturn's rings?",
+        "a1": "Astonishingly thin: the main rings are typically only about 10 m thick, and nowhere more than about 1 km — while they span about 273,500 km. If they were as thin as a sheet of paper, they would be about 2.7 km wide.",
+        "q2": "How wide are Saturn's rings?",
+        "a2": "The main rings measure about 273,500 km from edge to edge — about 70% of the distance from Earth to the Moon, and more than 20 Earths side by side. Fainter, dusty rings spread even further out.",
+        "q3": "What are Saturn's rings made of?",
+        "a3": "Almost entirely water ice — more than 95% — in pieces from grains of dust to chunks as big as a house, with a little rocky dust mixed in. That ice is why they shine so brightly."
       }
     },
     "quantum_superposition": {
@@ -2986,6 +3022,10 @@
         "fact5": "Photon energy: each photon of visible light carries between about 1.65 electronvolts (deep red) and 3.26 eV (violet), so a violet photon has about twice the energy of a red one.",
         "fact6": "Isaac Newton split white light with a prism and was the first to use the word spectrum this way in print, in early 1672 (1671 by the calendar of the time). He later added indigo to his list of colours because he believed seven was a perfect number.",
         "fact7": "Sunsets: when the Sun is low, much of the blue has already been scattered out of its direct light, so the Sun itself looks yellow to red."
+      },
+      "qa": {
+        "q1": "What is the wavelength of visible light?",
+        "a1": "About 380 to 750 nanometres — 0.00000038 to 0.00000075 m. Violet has the shortest waves and red the longest; shorter is ultraviolet, longer is infrared, and our eyes see neither."
       }
     },
     "mitochondrion": {
@@ -3089,6 +3129,14 @@
         "fact6": "In 1923 Arthur Compton showed that X-ray photons bounce off electrons like tiny billiard balls, coming away with less energy and a longer wavelength — proof that photons carry momentum. He shared the 1927 Nobel Prize in Physics.",
         "fact7": "The word 'photon' was popularised by the chemist Gilbert N. Lewis in a letter to Nature published on 18 December 1926. His own 'photon' was a hypothetical particle that he said was 'not light'; the idea was dropped, but the name stuck. Einstein himself kept writing 'light quanta' and never used the word in his papers.",
         "fact8": "Space is full of photons: about 411 in every cubic centimetre are left over from the early universe as the cosmic microwave background — roughly 1.6 billion of them for every proton or neutron."
+      },
+      "qa": {
+        "q1": "What is a photon made of?",
+        "a1": "Nothing smaller, as far as we know. A photon is an elementary particle — a single packet (a “quantum”) of light energy. Unlike a proton, which is built from quarks, it has no parts: no mass, no electric charge, nothing inside to split.",
+        "q2": "Who discovered the photon?",
+        "a2": "Max Planck took the first step in 1900, when he found that light is given off in small fixed portions. Albert Einstein went further in 1905: light itself travels in packets, which explained the photoelectric effect. Arthur Compton's experiments in 1923 convinced most physicists, and the name “photon” caught on after 1926.",
+        "q3": "Does a photon have mass?",
+        "a3": "No. A photon has zero rest mass, which is why it always moves at exactly the speed of light. It still carries energy and momentum, so light can push on things — the idea behind solar sails."
       }
     },
     "neutron": {
@@ -3112,6 +3160,12 @@
         "fact6": "Isotopes: a hydrogen nucleus is a lone proton; deuterium adds one neutron, tritium two. Carbon-14 (6 protons, 8 neutrons) has one neutron too many to be stable and slowly decays into nitrogen-14, with a half-life of about 5,730 years.",
         "fact7": "Splitting a uranium-235 nucleus releases two or three new neutrons, and they can split more nuclei — a chain reaction. Enrico Fermi's team started the first one on 2 December 1942 in Chicago Pile-1, a stack of graphite bricks and uranium in a squash court under Stagg Field; it ran for about 4.5 minutes at roughly half a watt.",
         "fact8": "Research reactors and spallation sources make neutron beams that work as a microscope for materials. Having no charge, slow neutrons travel deep into matter, notice magnetism and see atoms differently from X-rays, so the two methods complement each other."
+      },
+      "qa": {
+        "q1": "What is a neutron made of?",
+        "a1": "Three quarks — one up and two down — held together by gluons. Their electric charges cancel exactly (+2/3 − 1/3 − 1/3 = 0), which is why the neutron is neutral.",
+        "q2": "What happens to a neutron outside an atom?",
+        "a2": "It falls apart. A free neutron lives about 14.6 minutes on average, then turns into a proton, an electron and an antineutrino. Inside a stable nucleus it can last forever."
       }
     },
     "standard_model": {
@@ -3174,6 +3228,12 @@
         "fact4": "Age: most were made by the Nazca culture, roughly 100 BC to AD 650 — dated mainly by Nazca pottery left along the lines and by the figures' likeness to animals painted on Nazca pots. Some hillside figures near Palpa are older, from the Paracas culture, about 400–200 BC.",
         "fact5": "Astronomy: proposed by Paul Kosok in 1941 and Maria Reiche; in 1968 Gerald Hawkins tested 186 lines by computer and found that only 39 pointed to major Sun or Moon positions — about half of them what chance alone would give. Hawkins and Anthony Aveni later concluded that the evidence does not support an astronomical calendar.",
         "fact6": "New finds: in 2024 a Yamagata University team working with IBM reported 303 new figures, spotted with AI and checked on foot in 2022–23, nearly doubling the 430 known. Most are small (about 9 m) and beside walking trails, while the big figures (about 90 m on average) sit by the network of lines. A UNESCO World Heritage Site since 1994."
+      },
+      "qa": {
+        "q1": "Can you see the Nazca Lines from space?",
+        "a1": "Not with the naked eye. The animal figures are only 50–370 m across, far too small to spot from the International Space Station 400 km up. Satellite cameras photograph them easily, and from a small plane or the roadside viewing tower they are clear.",
+        "q2": "How big is the Nazca hummingbird?",
+        "a2": "About 93 m long — roughly the length of a football pitch. The spider is about 47 m, the condor 134 m."
       }
     },
     "gobekli_tepe": {
@@ -3296,6 +3356,10 @@
         "fact6": "At CERN in 1977, muons circling a storage ring at 99.94% of light speed lived about 29 times longer than at rest — about 64 microseconds instead of 2.2 — just as relativity predicts.",
         "fact7": "Muography: in the 1960s Luis Alvarez searched Khafre's pyramid for hidden chambers with muons and found none. In 2017 the ScanPyramids team found the 'Big Void' in Khufu's Great Pyramid — at least 30 m long, above the Grand Gallery — with three different kinds of muon detector, and in 2023 muons revealed a corridor about 9 m long behind its north face, later filmed with an endoscope. Muons also map the insides of volcanoes.",
         "fact8": "Muon g-2 at Fermilab, in a 15-metre superconducting ring brought about 5,000 km from Brookhaven by barge and truck in 2013: its final result (3 June 2025) measured the muon's magnetic anomaly to 127 parts per billion. The newest theory prediction, computed on supercomputers, agrees with it; an older method based on other experiments' data still disagrees, though the measurements it relies on now conflict with one another."
+      },
+      "qa": {
+        "q1": "Where do muons come from?",
+        "a1": "Mostly from space. Cosmic rays — fast protons and nuclei — hit the upper atmosphere about 15 km up and make short-lived particles (pions) that decay into muons. At sea level roughly one muon passes through every square centimetre each minute, including through you. Particle accelerators make them too."
       }
     },
     "superconductivity": {
@@ -3340,6 +3404,10 @@
         "fact6": "In October 2025 Google reported 'Quantum Echoes' in Nature: a physics measurement on 65 of Willow's qubits that it estimates ran about 13,000 times faster than the best classical method on Frontier — and that, unlike random sampling, another quantum computer of similar quality could check. Whether it counts as a lasting advantage depends, as before, on classical algorithms not catching up.",
         "fact7": "In May 2025 Google's Craig Gidney estimated that a 2048-bit RSA key could be cracked in under a week by fewer than a million noisy qubits — 20 times fewer than his 2019 estimate of 20 million. Estimates keep falling: 2026 preprints using newer error-correcting codes go below 100,000 qubits (at the cost of weeks of running), and Google estimated in March 2026 that the 256-bit elliptic-curve keys used by Bitcoin could fall in minutes to under half a million. That is still far more working qubits than any machine has today, each needing an error rate of about 0.1%, as low as only the best current qubits reach.",
         "fact8": "The real-world response came first: on 13 August 2024 the US National Institute of Standards and Technology (NIST) published its first three post-quantum encryption standards (FIPS 203, 204 and 205), and its final transition plan (NIST IR 8547, October 2026) deprecates RSA and elliptic-curve encryption after 2030 and disallows them after 2035 — partly because data stolen today could be decrypted later."
+      },
+      "qa": {
+        "q1": "What can a quantum computer do?",
+        "a1": "Today, mostly experiments. A future large, error-corrected quantum computer could simulate molecules and materials for chemistry and medicine, and could break today's common public-key encryption. It would not speed up everyday things like browsing, games or spreadsheets."
       }
     },
     "pyramid_of_the_sun": {

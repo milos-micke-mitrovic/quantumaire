@@ -559,6 +559,14 @@
         "fact3": "Uvek zatvoreni unutar hadrona — nikada nisu posmatrani sami.",
         "fact4": "Nezavisno su ih predložili Gel-Man i Cvajg 1964. godine.",
         "fact5": "Neočekivano — penjući se po razmeri u skokovima od po deset puta, do ivice vidljivog svemira stižete za otprilike 27 skokova od čoveka, a do kvarka za samo 18 skokova nadole. Po razmeri smo bliži kvarku nego ivici kosmosa."
+      },
+      "qa": {
+        "q1": "Da li kvarkovi imaju masu?",
+        "a1": "Imaju, ali iznenađujuće malu. Dva kvarka obične materije, gornji i donji, imaju svega po nekoliko MeV — zajedno oko 1% mase protona. Ostalih 99% je energija gluona i kretanja kvarkova unutar protona (E = mc²). Najteži, top kvark, težak je skoro kao čitav atom zlata.",
+        "q2": "Da li je neko izmerio veličinu kvarka?",
+        "a2": "Nije — u svim dosadašnjim eksperimentima kvarkovi se ponašaju kao tačke. Akceleratori čestica govore samo da je kvark, ako uopšte ima veličinu, manji od oko 10⁻¹⁸ m, više od 1.000 puta manji od protona. Veličina na Quantumaire skali je ta gornja granica, a ne izmerena širina.",
+        "q3": "Može li kvark da postoji sam?",
+        "a3": "Ne može. Kvarkovi uvek dolaze u grupama — tri u protonu ili neutronu, kvark i antikvark u mezonu. Za razdvajanje dva kvarka treba toliko energije da ona stvori nove kvarkove umesto da oslobodi jedan. Fizičari to zovu zatočenje (konfinement)."
       }
     },
     "proton": {
@@ -1385,7 +1393,11 @@
         "fact3": "Šest meseci na MSS-u ostavi astronauta oko 0,005 s mlađim.",
         "fact4": "Optički satovi su 2010. izmerili efekat na visinskoj razlici od 33 cm."
       },
-      "metaDescription": "Satovi u pokretu i satovi u jakoj gravitaciji kucaju sporije. Dilatacija vremena meri se svakodnevno: bez nje bi GPS sateliti odlutali 38 µs dnevno."
+      "metaDescription": "Satovi u pokretu i satovi u jakoj gravitaciji kucaju sporije. Dilatacija vremena meri se svakodnevno: bez nje bi GPS sateliti odlutali 38 µs dnevno.",
+      "qa": {
+        "q1": "Zašto dolazi do dilatacije vremena?",
+        "a1": "Zato što se svetlost za svakoga kreće istom brzinom. Ako i posmatrač u pokretu i onaj koji miruje moraju da izmere istu brzinu svetlosti, njihovi satovi moraju da otkucavaju različitim tempom. I gravitacija usporava satove: satovi na GPS satelitima idu oko 38 mikrosekundi dnevno brže i ispravljaju se, inače bi vam mapa odlutala za kilometre."
+      }
     },
     "gravitational_waves": {
       "name": "Gravitacioni talasi",
@@ -1421,7 +1433,11 @@
         "fact3": "Prohodni modeli zahtevaju „egzotičnu materiju“ negativne energije.",
         "fact4": "Nijedna crvotočina nikada nije opažena."
       },
-      "metaDescription": "Opšta relativnost dozvoljava prečice kroz prostor-vreme, ali za njihovo održavanje treba egzotična materija koja možda ne postoji. Šta fizika zaista kaže."
+      "metaDescription": "Opšta relativnost dozvoljava prečice kroz prostor-vreme, ali za njihovo održavanje treba egzotična materija koja možda ne postoji. Šta fizika zaista kaže.",
+      "qa": {
+        "q1": "Da li su crvotočine moguće?",
+        "a1": "Na papiru jesu: Ajnštajnova opšta teorija relativnosti ih dozvoljava. U praksi niko ne zna. Za održavanje crvotočine otvorenom trebala bi „egzotična materija“ sa negativnom energijom, koja nikada nije pronađena u upotrebljivim količinama, a nijedna crvotočina nikada nije opažena."
+      }
     },
     "big_bang": {
       "name": "Veliki prasak",
@@ -1439,7 +1455,11 @@
         "fact3": "Prvi atomi nastali su oko 380.000 godina posle Velikog praska.",
         "fact4": "Naziv je 1949. skovao Fred Hojl — skeptik prema samoj ideji."
       },
-      "metaDescription": "Veliki prasak nije eksplozija u prostoru, već širenje samog prostora iz vrelog, gustog stanja pre 13,8 milijarde godina. Dokazi, objašnjeni."
+      "metaDescription": "Veliki prasak nije eksplozija u prostoru, već širenje samog prostora iz vrelog, gustog stanja pre 13,8 milijarde godina. Dokazi, objašnjeni.",
+      "qa": {
+        "q1": "Kako je došlo do Velikog praska?",
+        "a1": "Niko ne zna šta ga je pokrenulo. Teorija Velikog praska opisuje kako se svemir širio i hladio iz izuzetno vrelog, gustog stanja pre 13,8 milijardi godina — i taj deo ima čvrste dokaze. Šta je izazvalo to stanje, i da li je postojalo „pre“, i dalje je otvoreno pitanje."
+      }
     },
     "multiverse": {
       "name": "Multiverzum",
@@ -1475,7 +1495,11 @@
         "fact3": "Viten je 1990. dobio Fildsovu medalju — jedini fizičar kome je ikada dodeljena.",
         "fact4": "Nema eksperimentalne potvrde; LHC zasad nije našao nijednog superpartnera."
       },
-      "metaDescription": "Prema teoriji struna, najmanji gradivni delovi mogu biti sićušne strune koje vibriraju i spajaju gravitaciju sa kvantnom fizikom. Elegantno, ali neprovereno."
+      "metaDescription": "Prema teoriji struna, najmanji gradivni delovi mogu biti sićušne strune koje vibriraju i spajaju gravitaciju sa kvantnom fizikom. Elegantno, ali neprovereno.",
+      "qa": {
+        "q1": "Da li je teorija struna dokazana?",
+        "a1": "Nije. Teorija struna je matematički bogata, ali nije dala predviđanje koje današnji eksperimenti mogu da provere. Njene strune bile bi blizu Plankove dužine, daleko ispod onoga što bilo koji akcelerator može da ispita — zato je Quantumaire označava kao spekulativnu."
+      }
     },
     "m87_black_hole": {
       "name": "M87*",
@@ -1542,7 +1566,11 @@
         "fact7": "Vaše telo emituje oko 4.000 neutrina u sekundi, iz radioaktivnog kalijuma-40.",
         "fact8": "Podmorski teleskop KM3NeT objavio je 2025. najenergičniji neutrino ikada viđen: oko 220 PeV."
       },
-      "metaDescription": "Neutrini su sablasne čestice skoro bez mase: 65 milijardi sa Sunca svake sekunde prođe kroz svaki kvadratni centimetar vas. Šta su, jednostavno objašnjeno."
+      "metaDescription": "Neutrini su sablasne čestice skoro bez mase: 65 milijardi sa Sunca svake sekunde prođe kroz svaki kvadratni centimetar vas. Šta su, jednostavno objašnjeno.",
+      "qa": {
+        "q1": "Da li neutrino ima masu?",
+        "a1": "Ima, ali sićušnu: najviše oko 0,45 eV — više od milion puta manje od elektrona. Decenijama su fizičari mislili da neutrini uopšte nemaju masu; otkriće da menjaju vrstu u letu dokazalo je da je moraju imati (Nobelova nagrada 2015)."
+      }
     },
     "mariana_trench": {
       "name": "Marijanski rov",
@@ -2879,6 +2907,14 @@
         "fact4": "Masa: 1,54 ± 0,49 × 10¹⁹ kg, izmerena tokom 22 zaranjanja sonde Cassini između Saturna i prstenova 2017 — oko 0,41 mase meseca Mimasa.",
         "fact5": "Procepi i bledi prstenovi: Kasinijeva pukotina između prstenova A i B široka je oko 4.700 km (neki izvori navode 4.800 km). Iza glavnih prstenova, bledi prsten E, koji pune ledeni mlazovi Enkelada, pruža se od oko 180.000 do 480.000 km od Saturna i debeo je više od 2.000 km.",
         "fact6": "Starost: otvoreno pitanje. Merenje mase koje je izvršila sonda Cassini i čist led ukazivali su na starost od samo 10–100 miliona godina; studija iz 2024. u časopisu Nature Geoscience zaključila je da dolazeća prašina uglavnom ispari umesto da zatamni led, pa bi prstenovi mogli biti stari milijardama godina. Led koji polako pada na Saturn mogao bi ih potpuno istrošiti za otprilike 100–300 miliona godina."
+      },
+      "qa": {
+        "q1": "Koliko su debeli Saturnovi prstenovi?",
+        "a1": "Neverovatno tanki: glavni prstenovi su obično debeli samo oko 10 m, a nigde više od oko 1 km — dok su široki oko 273.500 km. Da su tanki kao list papira, bili bi široki oko 2,7 km.",
+        "q2": "Koliko su široki Saturnovi prstenovi?",
+        "a2": "Glavni prstenovi mere oko 273.500 km od ivice do ivice — oko 70% razdaljine od Zemlje do Meseca, i više od 20 Zemalja poređanih jedna uz drugu. Bleđi, prašnjavi prstenovi pružaju se još dalje.",
+        "q3": "Od čega su Saturnovi prstenovi?",
+        "a3": "Skoro u potpunosti od vodenog leda — preko 95% — u komadima od zrnaca prašine do gromada velikih kao kuća, uz malo kamene prašine. Zbog tog leda tako jarko sijaju."
       }
     },
     "quantum_superposition": {
@@ -2986,6 +3022,10 @@
         "fact5": "Energija fotona: svaki foton vidljive svetlosti nosi između oko 1,65 elektronvolta (tamnocrvena) i 3,26 eV (ljubičasta), pa ljubičasti foton ima oko dva puta više energije od crvenog.",
         "fact6": "Isak Njutn je prizmom razložio belu svetlost i prvi upotrebio reč spektar u tom smislu u štampi, početkom 1672. godine (po tadašnjem kalendaru 1671). Kasnije je svom spisku boja dodao indigo, jer je verovao da je sedam savršen broj.",
         "fact7": "Zalasci Sunca: kad je Sunce nisko, iz njegove direktne svetlosti već je rasut veliki deo plave, pa samo Sunce izgleda žuto do crveno."
+      },
+      "qa": {
+        "q1": "Kolika je talasna dužina vidljive svetlosti?",
+        "a1": "Oko 380 do 750 nanometara — od 0,00000038 do 0,00000075 m. Ljubičasta ima najkraće talase, a crvena najduže; kraće je ultraljubičasto, duže infracrveno, i nijedno naše oči ne vide."
       }
     },
     "mitochondrion": {
@@ -3089,6 +3129,14 @@
         "fact6": "Artur Kompton je 1923. pokazao da se fotoni rendgenskih zraka odbijaju od elektrona kao sićušne bilijarske kugle i posle sudara imaju manju energiju i veću talasnu dužinu — dokaz da fotoni nose impuls. Za to je 1927. podelio Nobelovu nagradu za fiziku.",
         "fact7": "Reč „foton“ popularisao je hemičar Gilbert N. Luis u pismu časopisu Nature objavljenom 18. decembra 1926. Njegov „foton“ bio je zamišljena čestica za koju je sam rekao da „nije svetlost“; ta ideja je napuštena, ali je ime ostalo. Sam Ajnštajn je i dalje pisao o „svetlosnim kvantima“ i tu reč nikada nije upotrebio u svojim radovima.",
         "fact8": "Svemir je pun fotona: u svakom kubnom centimetru ima ih oko 411 zaostalih iz ranog svemira, u vidu kosmičkog mikrotalasnog pozadinskog zračenja — otprilike 1,6 milijarde na svaki proton ili neutron."
+      },
+      "qa": {
+        "q1": "Od čega je napravljen foton?",
+        "a1": "Koliko znamo, ni od čega manjeg. Foton je elementarna čestica — jedan paketić („kvant“) svetlosne energije. Za razliku od protona, koji je sastavljen od kvarkova, foton nema delove: nema masu, nema naelektrisanje, nema ničeg unutra što bi se moglo razdvojiti.",
+        "q2": "Ko je otkrio foton?",
+        "a2": "Maks Plank je napravio prvi korak 1900. godine, kada je otkrio da se svetlost zrači u malim, tačno određenim porcijama. Albert Ajnštajn je 1905. otišao dalje: i sama svetlost putuje u paketićima, što je objasnilo fotoelektrični efekat. Komptonovi eksperimenti 1923. ubedili su većinu fizičara, a ime „foton“ se ustalilo posle 1926.",
+        "q3": "Da li foton ima masu?",
+        "a3": "Nema. Foton ima masu mirovanja nula, i zato se uvek kreće tačno brzinom svetlosti. Ipak nosi energiju i impuls, pa svetlost može da gura stvari — na tome počiva ideja solarnog jedra."
       }
     },
     "neutron": {
@@ -3112,6 +3160,12 @@
         "fact6": "Izotopi: jezgro vodonika je jedan jedini proton; deuterijum ima još jedan neutron, a tricijum dva. Ugljenik-14 (6 protona, 8 neutrona) ima jedan neutron previše da bi bio stabilan i polako se raspada u azot-14, sa vremenom poluraspada od oko 5.730 godina.",
         "fact7": "Kad se jezgro uranijuma-235 rascepi, oslobodi dva ili tri nova neutrona, a oni mogu da rascepe nova jezgra — to je lančana reakcija. Tim Enrika Fermija pokrenuo je prvu 2. decembra 1942. u reaktoru Chicago Pile-1, gomili od grafitnih cigli i uranijuma u sali za skvoš ispod stadiona Stag Fild; radio je oko 4,5 minuta snagom od otprilike pola vata.",
         "fact8": "Istraživački reaktori i spalacioni izvori proizvode snopove neutrona koji služe kao mikroskop za materijale. Pošto nemaju naelektrisanje, spori neutroni prodiru duboko u materiju, osećaju magnetizam i vide atome drugačije nego rendgenski zraci, pa se te dve metode dopunjuju."
+      },
+      "qa": {
+        "q1": "Od čega je napravljen neutron?",
+        "a1": "Od tri kvarka — jednog gornjeg i dva donja — koje drže gluoni. Njihova naelektrisanja se tačno poništavaju (+2/3 − 1/3 − 1/3 = 0), i zato je neutron neutralan.",
+        "q2": "Šta se dešava sa neutronom van atoma?",
+        "a2": "Raspadne se. Slobodan neutron živi u proseku oko 14,6 minuta, a zatim se pretvara u proton, elektron i antineutrino. Unutar stabilnog jezgra može da traje večno."
       }
     },
     "standard_model": {
@@ -3174,6 +3228,12 @@
         "fact4": "Starost: većinu je napravila kultura Naska, otprilike od 100. godine p.n.e. do 650. godine n.e. — datuju se uglavnom po grnčariji kulture Naska ostavljenoj duž linija i po sličnosti figura sa životinjama naslikanim na posudama te kulture. Neke figure na padinama kod Palpe su starije, iz kulture Parakas, od oko 400. do 200. godine p.n.e.",
         "fact5": "Astronomija: ideju su izneli Pol Kosok 1941. i Marija Rajhe; Džerald Hokins je 1968. računarom proverio 186 linija i utvrdio da samo 39 pokazuje na važne položaje Sunca ili Meseca — a otprilike polovinu toga dao bi i sam slučaj. Hokins i Entoni Aveni kasnije su zaključili da dokazi ne podržavaju astronomski kalendar.",
         "fact6": "Nova otkrića: tim Univerziteta Jamagata je 2024, u saradnji sa IBM-om, objavio 303 nove figure, uočene pomoću veštačke inteligencije i proverene na terenu 2022–2023, čime je broj od 430 poznatih gotovo udvostručen. Većina je mala (oko 9 m) i leži pored pešačkih staza, dok su velike figure (u proseku oko 90 m) uz mrežu linija. Od 1994. na Uneskovoj listi svetske baštine."
+      },
+      "qa": {
+        "q1": "Mogu li se linije iz Naske videti iz svemira?",
+        "a1": "Golim okom ne mogu. Figure životinja su velike samo 50–370 m, previše malo da bi se uočile sa Međunarodne svemirske stanice na 400 km visine. Satelitske kamere ih lako snimaju, a iz malog aviona ili sa vidikovca pored puta jasno se vide.",
+        "q2": "Koliko je veliki kolibri iz Naske?",
+        "a2": "Dug je oko 93 m — otprilike koliko fudbalski teren. Pauk ima oko 47 m, a kondor 134 m."
       }
     },
     "gobekli_tepe": {
@@ -3296,6 +3356,10 @@
         "fact6": "U CERN-u su 1977. mioni koji su kružili u prstenu za skladištenje brzinom od 99,94% brzine svetlosti živeli oko 29 puta duže nego u mirovanju — oko 64 mikrosekunde umesto 2,2 — baš kako predviđa relativnost.",
         "fact7": "Muografija: Luis Alvarez je šezdesetih godina 20. veka pomoću miona tražio skrivene odaje u Kefrenovoj piramidi i nije ih našao. Tim ScanPyramids je 2017. u Keopsovoj Velikoj piramidi pronašao „Veliku prazninu“ — dugu najmanje 30 m, iznad Velike galerije — sa tri različite vrste detektora miona, a 2023. mioni su otkrili hodnik dug oko 9 m iza njene severne strane, koji je zatim snimljen endoskopom. Mioni služe i za mapiranje unutrašnjosti vulkana.",
         "fact8": "Eksperiment Muon g-2 u Fermilabu, sa superprovodnim prstenom prečnika 15 m koji je 2013. teglenicom i kamionom prevezen oko 5.000 km iz Brukhejvena: konačni rezultat (3. jun 2025) izmerio je magnetnu anomaliju miona sa tačnošću od 127 delova na milijardu. Najnovije teorijsko predviđanje, izračunato na superračunarima, slaže se s njim; starija metoda, zasnovana na podacima drugih eksperimenata, i dalje daje drugačiji rezultat, mada se merenja na koja se oslanja sada međusobno ne slažu."
+      },
+      "qa": {
+        "q1": "Odakle dolaze mioni?",
+        "a1": "Uglavnom iz svemira. Kosmički zraci — brzi protoni i jezgra — udaraju u gornje slojeve atmosfere na oko 15 km visine i stvaraju kratkovečne čestice (pione) koje se raspadaju u mione. Na nivou mora otprilike jedan mion prođe kroz svaki kvadratni centimetar svakog minuta, pa i kroz vas. Prave ih i akceleratori čestica."
       }
     },
     "superconductivity": {
@@ -3340,6 +3404,10 @@
         "fact6": "U oktobru 2025. Gugl je u časopisu Nature objavio „Quantum Echoes“ („kvantne odjeke“): fizičko merenje na 65 kubita čipa Willow koje je, po Guglovoj proceni, bilo oko 13.000 puta brže od najbolje klasične metode na Frontieru — i koje, za razliku od nasumičnog uzorkovanja, može da proveri drugi kvantni računar sličnog kvaliteta. Da li je to trajna prednost, zavisi, kao i ranije, od toga da li će klasični algoritmi sustići.",
         "fact7": "Krejg Gidni iz Gugla procenio je u maju 2025. da bi se 2048-bitni RSA ključ mogao razbiti za manje od nedelju dana sa manje od milion bučnih kubita — 20 puta manje od njegove procene iz 2019. od 20 miliona. Procene i dalje padaju: preprinti iz 2026. sa novijim kodovima za korekciju grešaka spuštaju se ispod 100.000 kubita (ali bi računanje trajalo nedeljama), a Gugl je u martu 2026. procenio da bi 256-bitni ključevi na eliptičkim krivama, kakve koristi bitkoin, mogli da padnu za nekoliko minuta sa manje od pola miliona kubita. To je i dalje mnogo više ispravnih kubita nego što ima bilo koja današnja mašina, a svaki bi morao da greši u samo oko 0,1% operacija, što postižu tek najbolji današnji kubiti.",
         "fact8": "Odgovor u stvarnom svetu stigao je prvi: američki Nacionalni institut za standarde i tehnologiju (NIST) objavio je 13. avgusta 2024. prva tri postkvantna standarda za šifrovanje (FIPS 203, 204 i 205), a po njegovom konačnom planu prelaska (NIST IR 8547, oktobar 2026) RSA i šifrovanje zasnovano na eliptičkim krivama smatraju se zastarelim posle 2030. i zabranjeni su posle 2035. — delom zato što bi podaci ukradeni danas mogli da budu dešifrovani kasnije."
+      },
+      "qa": {
+        "q1": "Šta kvantni računar može da radi?",
+        "a1": "Danas uglavnom eksperimente. Budući veliki kvantni računar sa ispravljanjem grešaka mogao bi da simulira molekule i materijale za hemiju i medicinu, i da razbije današnje uobičajeno šifrovanje javnim ključem. Ne bi ubrzao svakodnevne stvari poput pretraživanja interneta, igara ili tabela."
       }
     },
     "pyramid_of_the_sun": {
