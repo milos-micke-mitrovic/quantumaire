@@ -4,17 +4,11 @@ Quota ≈ 10 "Request indexing" per day. Sitemap: https://quantumaire.space/site
 
 ## Queue (next first)
 
-- https://quantumaire.space/en/tag/biology
-- https://quantumaire.space/en/category/forces-and-spacetime
-- https://quantumaire.space/en/category/life-and-earth
 - remaining /en/compare/* pairs (added 2026-11-19, see lib/comparePairs.ts)
 - https://quantumaire.space/en/stop/eiffel_tower (new 2026-11-19)
 - https://quantumaire.space/en/stop/burj_khalifa (new 2026-11-19)
 - https://quantumaire.space/en/stop/general_sherman (new 2026-11-19)
 - https://quantumaire.space/en/tag/landmark (new 2026-11-19)
-- https://quantumaire.space/en/stop/betelgeuse (new 2026-11-19)
-- https://quantumaire.space/en/stop/oort_cloud (new 2026-11-19)
-- https://quantumaire.space/en/stop/red_blood_cell (new 2026-11-19)
 - https://quantumaire.space/en/stop/statue_of_liberty (new 2026-11-19)
 - https://quantumaire.space/en/tag/comet (new 2026-11-19)
 - https://quantumaire.space/en/stop/african_elephant (new 2026-11-19)
@@ -28,10 +22,6 @@ Quota ≈ 10 "Request indexing" per day. Sitemap: https://quantumaire.space/site
 - https://quantumaire.space/en/stop/colosseum (new 2026-11-19)
 - https://quantumaire.space/en/stop/great_wall (new 2026-11-19)
 - https://quantumaire.space/en/tag/ancient (new 2026-11-19)
-- https://quantumaire.space/en/stop/great_red_spot (new 2026-11-19)
-- https://quantumaire.space/en/stop/sirius (new 2026-11-19)
-- https://quantumaire.space/en/stop/asteroid_belt (new 2026-11-19)
-- https://quantumaire.space/en/stop/water_molecule (new 2026-11-19)
 - https://quantumaire.space/en/stop/pollen_grain (new 2026-11-19)
 - https://quantumaire.space/en/topics/tallest-buildings-and-structures (new 2026-11-19)
 - https://quantumaire.space/en/topics/human-body-by-size (new 2026-11-19)
@@ -39,7 +29,6 @@ Quota ≈ 10 "Request indexing" per day. Sitemap: https://quantumaire.space/site
 - https://quantumaire.space/en/stop/honeybee (new 2026-11-19)
 - https://quantumaire.space/en/stop/ceres (new 2026-11-19)
 - https://quantumaire.space/en/stop/olympus_mons (new 2026-11-19)
-- https://quantumaire.space/en/stop/titan (new 2026-11-19)
 - https://quantumaire.space/en/stop/europa (new 2026-11-19)
 - https://quantumaire.space/en/stop/orion_nebula (new 2026-11-19)
 - https://quantumaire.space/en/stop/crab_nebula (new 2026-11-19)
@@ -115,3 +104,7 @@ Quota ≈ 10 "Request indexing" per day. Sitemap: https://quantumaire.space/site
 - 2026-12-31: /en/stop/{dendera_zodiac,dresden_codex,multiverse,tardigrade,blue_whale,mount_everest};
   /en/compare/{pyramid-vs-pyramid-of-the-sun,pyramid-of-the-sun-vs-el-castillo}; /en/tools/scale; /en/topics/{black-holes,stars}
   — then "Quota Exceeded" on /en/tag/biology (11 accepted; all were "URL is unknown to Google"). GSC overview: 81 indexed / 424 not indexed. Resume with /en/tag/biology.
+- 2027-01-01 (~12:35): /en/tag/biology; /en/category/{forces-and-spacetime,life-and-earth};
+  /en/stop/{betelgeuse,oort_cloud,great_red_spot,sirius,asteroid_belt,water_molecule,red_blood_cell,titan}
+  (cosmos pages pulled ahead of landmarks/animals) — then "Quota Exceeded" on europa (11 accepted; an 11:00 attempt was
+  still blocked by yesterday's 12:15 batch). Resume with europa after ~12:45.
